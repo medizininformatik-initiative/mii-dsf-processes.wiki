@@ -5,7 +5,7 @@ to a Coordinating Site (COS, also called Data Management Site). The infrastructu
 
 `<PLACEHOLDER-PROCESS-IMAGE>`
 
-The Data Transfer Process in v0.1.0 is composed of 2 different subprocesses:
+The Data Transfer Process in `v0.1.0` is composed of 2 different subprocesses:
 
 ## Send Process
 
