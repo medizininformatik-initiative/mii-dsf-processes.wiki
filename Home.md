@@ -3,7 +3,7 @@
 This repository contains the Data Transfer Process used in the Projectathon-6 to send data from a Data Integration Center (DIC)
 to a Coordinating Site (COS, also called Data Management Site). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the Data Sharing Framework (DSF) for deployment and execution of the process.
 
-`<PLACEHOLDER-PROCESS-IMAGE>`
+![Projectathon-6 Data Transfer: Process Figure](figures/data-transfer.png)
 
 The Data Transfer Process in `v0.1.0` is composed of 2 different subprocesses:
 
