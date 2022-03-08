@@ -1,9 +1,9 @@
-# Projectathon-6 Data Transfer: Process Description
+# Projectathon Process Data Transfer: Description v0.1.0
 
-This repository contains the Data Transfer Process used in the Projectathon-6 to send data from a Data Integration Center (DIC)
+This repository contains a Data Transfer Process to be used in Projectathons in order to send data from a Data Integration Center (DIC)
 to a Coordinating Site (COS, also called Data Management Site). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the Data Sharing Framework (DSF) for deployment and execution of the process.
 
-![Projectathon-6 Data Transfer: Process Figure](figures/data-transfer.png)
+![Projectathon Data Transfer: Process Figure](figures/data-transfer.png)
 
 The Data Transfer Process in `v0.1.0` is composed of 2 different subprocesses:
 
@@ -51,7 +51,7 @@ The **receive process** is used at a COS to download and store a result of a spe
 - Store the resources contained in the transfer Bundle on the local KDS FHIR Store
 
 
-# Projectathon-6 Data Transfer: Process Configuration
+# Projectathon Process Data Transfer: Configuration v0.1.0
 
 ## DIC Mandatory
 
