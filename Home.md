@@ -53,6 +53,8 @@ The **receive process** is used at a COS to download and store a result of a spe
 
 # Projectathon Process Data Transfer: Configuration v0.1.0
 
+The process can be configured using the following mandatory and optional environment variables depending on the organization's role. Add the necessary environment variables to the `docker-compose.yml` of your BPE.
+
 ## DIC Mandatory
 
 #### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_BASE_URL
