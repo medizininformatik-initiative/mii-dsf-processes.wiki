@@ -1,5 +1,3 @@
-# Projectathon Process Data Transfer: Description v0.1.0
-
 This repository contains a Data Transfer Process to be used in Projectathons in order to send data from a Data Integration Center (DIC)
 to a Coordinating Site (COS, also called Data Management Site). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the Data Sharing Framework (DSF) for deployment and execution of the process.
 
