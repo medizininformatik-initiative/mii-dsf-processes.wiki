@@ -21,7 +21,7 @@ The process can be deployed by dropping and unpacking the [mii-process-projectat
 
 ## Configuration 
 
-- The configuration of the process is described [here](https://github.com/medizininformatik-initiative/mii-dsf-processes/wiki/Projectathon-Process-Data-Transfer-Configuration-v0.1.0).
+- The configuration of the process is described [here](Projectathon-Process-Data-Transfer-Configuration-v0.1.0).
 
 
 ## Staring the process
