@@ -16,7 +16,7 @@ The process can be deployed by dropping and unpacking the [mii-process-projectat
     ```
     sudo tar --same-owner -zxvf mii-process-projectathon-data-transfer-0.1.0.tar.gz
     ```
-- Delete the  *mii-process-projectathon-data-transfer-0.1.0.tar.gz* file from `/opt/bpe/process` 
+- Delete the  *mii-process-projectathon-data-transfer-0.1.0.tar.gz* file from DSF BPE folder `/opt/bpe/process` 
 
 
 ## Staring the process
