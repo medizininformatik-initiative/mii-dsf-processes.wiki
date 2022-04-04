@@ -241,3 +241,10 @@ openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in cos_keypair.pem -out 
 - **Example:** See default value
 - **Recommendation:** Change default value only if timeout exceptions occur
 - **Default:** 10000
+
+
+# Projectathon Process Data Transfer: Deployment v0.1.0
+
+- To deploy the process-plugin, add the [mii-process-projectathon-data-transfer-0.1.0.tar.gz](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.1.0/mii-process-projectathon-data-transfer-0.1.0.tar.gz) file to the `/opt/bpe/process` configuration folder of your DSF BPE instance
+- Unpack the *mii-process-projectathon-data-transfer-0.1.0.tar.gz* file using the command: `sudo tar --same-owner -zxvf mii-process-projectathon-data-transfer-0.1.0.tar.gz`
+- Delete the  *mii-process-projectathon-data-transfer-0.1.0.tar.gz* file
