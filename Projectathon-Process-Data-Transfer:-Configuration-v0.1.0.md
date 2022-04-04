@@ -1,5 +1,3 @@
-# Projectathon Process Data Transfer: Configuration v0.1.0
-
 The process can be configured using the following mandatory and optional environment variables depending on the organization's role. Add the necessary environment variables to the `docker-compose.yml` of your BPE.
 
 ## DIC Mandatory
