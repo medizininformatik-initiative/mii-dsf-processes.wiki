@@ -13,6 +13,13 @@ The process can be configured using the following mandatory and optional environ
 
 ## DIC as Needed
 
+#### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_TYPE
+- **Property:** de.medizininformatik.initiative.kds.fhir.server.type
+- **Required:** must be set, if a Blaze server is used
+- **Processes:** medizininformatik-initiativede_reportSend
+- **Description:** The KDS FHIR server type, possible values are [blaze, other]
+- **Default:** `other`
+
 #### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_TRUST_CERTIFICATES
 - **Property:** de.medizininformatik.initiative.kds.fhir.server.trust.certificates
 - **Required:** false
