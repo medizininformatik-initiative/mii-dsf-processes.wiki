@@ -15,7 +15,6 @@ The **autostart process** can be used by a DIC to automatically trigger the crea
 
 In order to start the **autostart process**, the following needs to be known:
 - DIC identifier of the local organization (`dic-identifier`)
-- The absolute URL of the search bundle at the DSF FHIR server of the HRP in the form `https://<base-url>/Bundle/<bundle-id>/_history/<version>`
 
 ### Start Autostart Process
 
@@ -46,8 +45,6 @@ The **send process** is used at a DIC to create and send a KDS implementation pr
 
 In order to start the **send process**, the following needs to be known:
 - DIC identifier of the local organization (`dic-identifier`)
-- The absolute URL of the search bundle at the DSF FHIR server of the HRP in the form `https://<base-url>/Bundle/<bundle-id>/_history/<version>`
-
 
 ### Start Send Process
 
