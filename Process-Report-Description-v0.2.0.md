@@ -23,7 +23,6 @@ The **autostart process** can be started by sending the Task resources that can 
 - Replace the placeholder `<REPLACE-WITH-YOUR-ORGANIZATION-IDENTIFIER>` with the `dic-identifier`
 - Replace the placeholder `<REPLACE-WITH-DATE-AND-TIME>` with the current date and time in the form `yyyy-MM-dd'T'HH:mm:ssX` 
 - Replace the placeholder `<REPLACE-WITH-BUSINESS-KEY>` with a UUID in the form `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxx`
-- Replace the placeholder `<REPLACE-WITH-SEARCH-BUNDLE-URL>` with the search bundle url provided by the HRP
 
 ### Stop Autostart Process
 
@@ -55,7 +54,6 @@ In order to start the **send process**, the following needs to be known:
 The **send process** can be started by sending the Task resources that can be found [here][1] to the local DSF FHIR server:
 - Replace the placeholder `<REPLACE-WITH-YOUR-ORGANIZATION-IDENTIFIER>` with the `dic-identifier`
 - Replace the placeholder `<REPLACE-WITH-DATE-AND-TIME>` with the current date and time in the form `yyyy-MM-dd'T'HH:mm:ssX` 
-- Replace the placeholder `<REPLACE-WITH-SEARCH-BUNDLE-URL>` with the search bundle url provided by the HRP
 
 
 ## Receive Process
