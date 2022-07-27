@@ -63,7 +63,7 @@ The **receive process** is used at a HRP to download and store a KDS implementat
 
 ### Prerequisites
 
-In order to start the **send process** at a DIC, the HRP needs to prepare the local DSF FHIR Server by uploading the search bundle, on which the KDS implementation progress report should be based on. An example of the search bundle can be found [here][2]. The full URL of the search bundle should be communicated to the DIC and have the form `https://<base-url>/Bundle/<bundle-id>/_history/<version>`.
+In order to start the **send process** at a DIC, the HRP needs to prepare the local DSF FHIR Server by uploading the search bundle, on which the KDS implementation progress report should be based on. An example of the search bundle can be found [here][2].
 
 [1]: <https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-report/src/test/resources/fhir/Task>
 [2]: <https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-report/src/test/resources/fhir/Bundle>
