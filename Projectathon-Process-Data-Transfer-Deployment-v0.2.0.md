@@ -13,16 +13,12 @@ The process can be deployed by dropping and unpacking the [mii-dsf-process-proje
 ## Deployment
 
 - Add the [mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz) to the DSF BPE folder `/opt/bpe/process` and unpack it. Make sure the unpacked folder is readable by the bpe user or group, for example by unpacking the `.tar.gz` file executing:  
+
+- Add the [mii-dsf-process-projectathon-data-transfer-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-projectathon-data-transfer-0.2.0.jar) to the DSF BPE folder `/opt/bpe/process`. Make sure the process is readable by the bpe user or group, for example by executing:  
     ```
-    sudo tar --same-owner -zxvf mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz
+    sudo chmod 440 mii-dsf-process-report-0.2.0.jar
+    sudo chown root:bpe mii-dsf-process-report-0.2.0.jar
     ```
-- The command above is expected to create a folder with two files:
-    ```
-    /opt/bpe/process/mii-dsf-process-projectathon-data-transfer-0.2.0/
-    /opt/bpe/process/mii-dsf-process-projectathon-data-transfer-0.2.0/mii-dsf-process-projectathon-data-transfer-0.2.0.jar
-    /opt/bpe/process/mii-dsf-process-projectathon-data-transfer-0.2.0/tika-core-2.3.0.jar
-    ```
-- Delete the  *mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz* file from DSF BPE folder `/opt/bpe/process`. 
 
 
 ## Configuration 
