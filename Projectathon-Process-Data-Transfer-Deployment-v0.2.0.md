@@ -10,9 +10,7 @@ The process can be deployed by dropping and unpacking the [mii-dsf-process-proje
     ``` 
 
 
-## Deployment
-
-- Add the [mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz) to the DSF BPE folder `/opt/bpe/process` and unpack it. Make sure the unpacked folder is readable by the bpe user or group, for example by unpacking the `.tar.gz` file executing:  
+## Deployment 
 
 - Add the [mii-dsf-process-projectathon-data-transfer-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-projectathon-data-transfer-0.2.0.jar) to the DSF BPE folder `/opt/bpe/process`. Make sure the process is readable by the bpe user or group, for example by executing:  
     ```
