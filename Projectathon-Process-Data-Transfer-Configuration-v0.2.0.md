@@ -52,6 +52,13 @@ openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in cos_keypair.pem -out 
 
 ## DIC & COS as Needed
 
+### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_DATALOGGINGENABLED
+- **Property:** de.medizininformatik.initiative.kds.fhir.dataLoggingEnabled
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_dataSend/, medizininformatik-initiativede_dataReceive/
+- **Description:** To enable debug logging of FHIR resources set to `true`
+- **Default:** `false`
+
 #### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_TRUST_CERTIFICATES
 - **Property:** de.medizininformatik.initiative.kds.fhir.server.trust.certificates
 - **Required:** false
