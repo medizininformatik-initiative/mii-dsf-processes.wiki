@@ -23,8 +23,11 @@ The process can be deployed by dropping the [mii-dsf-process-report-0.2.0.jar](h
 
 - The configuration of the process is described [here](Process-Report-Configuration-v0.2.0).
 
+## HRP after Configuration
+
+- Before a DIC can create and send a KDS report to the HRP, the search bundle on which the report is based must be provided. To do this, a search bundle must be loaded on the DSF FHIR server using a POST request to the URL <base-url>/fhir/Bundle. 
+- The search bundle can be found here: [MII Bundle-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-report/src/test/resources/fhir/Bundle). 
 
 ## Starting the process
 
 - Example Task-Resources to start the **send process** and the **autostart process** as well as to stop the **autostart process** can be found here: [MII Task-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-report/src/test/resources/fhir/Task). 
-- **HRP:** Before a DIC can send a KDS report, the search bundle on which the report is based must be provided. To do this, loaded the search bundle on the DSF FHIR server with a POST request to the URL <base-url>/fhir/bundle. The search bundle can be found here: [MII Bundle-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-report/src/test/resources/fhir/Bundle). 
