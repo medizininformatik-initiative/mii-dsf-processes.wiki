@@ -3,17 +3,11 @@ The process can be deployed by dropping and unpacking the [mii-dsf-process-proje
 
 ## Prerequisites
 
-- Add the [mii-dsf-processes-kds-client-0.2.0.tar.gz](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-processes-kds-client-0.2.0.tar.gz) to the DSF BPE folder `/opt/bpe/plugin` and unpack it. Make sure the unpacked folder is readable by the bpe user or group, for example by unpacking the `.tar.gz` file executing:  
+- The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the `.jar` file into the folder `/opt/bpe/plugin`. Make sure the file is readable by the bpe user or group, for example by executing:  
     ```
-    sudo tar --same-owner -zxvf mii-dsf-processes-kds-client-0.2.0.tar.gz
-    ```
-- The command above is expected to create a folder with two files:
-    ```
-    /opt/bpe/plugin/mii-dsf-processes-kds-client-0.2.0/
-    /opt/bpe/plugin/mii-dsf-processes-kds-client-0.2.0/mii-dsf-processes-kds-client-0.2.0.jar
-    /opt/bpe/plugin/mii-dsf-processes-kds-client-0.2.0/hapi-fhir-client-5.1.0.jar
-    ```
-- Delete the  *mii-dsf-processes-kds-client-0.2.0.tar.gz* file from DSF BPE folder `/opt/bpe/process`. 
+    sudo chmod 440 hapi-fhir-client-5.1.0.jar
+    sudo chown root:bpe hapi-fhir-client-5.1.0.jar
+    ``` 
 
 
 ## Deployment
