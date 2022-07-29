@@ -20,7 +20,7 @@ The process can be configured using the following mandatory and optional environ
 - **Description:** The KDS FHIR server type, possible values are [blaze, other]
 - **Default:** `other`
 
-### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_DATALOGGINGENABLED
+#### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_DATALOGGINGENABLED
 - **Property:** de.medizininformatik.initiative.kds.fhir.dataLoggingEnabled
 - **Required:** No
 - **Processes:** medizininformatik-initiativede_kdsReportSend, medizininformatik-initiativede_kdsReportReceive
