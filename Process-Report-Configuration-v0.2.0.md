@@ -20,6 +20,13 @@ The process can be configured using the following mandatory and optional environ
 - **Description:** The KDS FHIR server type, possible values are [blaze, other]
 - **Default:** `other`
 
+### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_DATALOGGINGENABLED
+- **Property:** de.medizininformatik.initiative.kds.fhir.dataLoggingEnabled
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_kdsReportSend, medizininformatik-initiativede_kdsReportReceive
+- **Description:** To enable debug logging of FHIR resources set to `true`
+- **Default:** `false`
+
 #### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_TRUST_CERTIFICATES
 - **Property:** de.medizininformatik.initiative.kds.fhir.server.trust.certificates
 - **Required:** false
@@ -155,6 +162,14 @@ The process can be configured using the following mandatory and optional environ
 - **Recommendation:** Change default value only if timeout exceptions occur
 - **Default:** 10000
 
+## HRP Mandatory
+There are no mandatory configuration options for the HRP.
 
-## HRP
-There are no configuration options for the HRP.
+## HRP as Needed
+
+### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_DATALOGGINGENABLED
+- **Property:** de.medizininformatik.initiative.kds.fhir.dataLoggingEnabled
+- **Required:** No
+- **Processes:** medizininformatik-initiativede_kdsReportSend, medizininformatik-initiativede_kdsReportReceive
+- **Description:** To enable debug logging of FHIR resources set to `true`
+- **Default:** `false`
