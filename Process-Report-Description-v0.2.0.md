@@ -9,7 +9,7 @@ The Report Process in `v0.2.0` is composed of 3 different subprocesses:
 
 The **autostart process** can be used by a DIC to automatically trigger the creation and sending of a KDS implementation progress report to a HRP on a recurring basis. The **autostart process** is optional and can be switched on and off. It consists of the following tasks:
 
-- Start the send process every 30 days
+- Start the send process every 7 days (once a week)
 
 ### Prerequisites
 
