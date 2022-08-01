@@ -1,5 +1,6 @@
 The process can be configured using the following mandatory and optional environment variables depending on the organization's role. Add the necessary environment variables to the `/opt/bpe/docker-compose.yml` file of your BPE.
 
+
 ## DIC Mandatory
 
 #### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_BASE_URL
@@ -10,6 +11,7 @@ The process can be configured using the following mandatory and optional environ
 - **Example:** http://foo.bar/fhir
 - **Recommendation:** None
 - **Default:** not set by default
+
 
 ## DIC as Needed
 
@@ -162,8 +164,10 @@ The process can be configured using the following mandatory and optional environ
 - **Recommendation:** Change default value only if timeout exceptions occur
 - **Default:** 10000
 
+
 ## HRP Mandatory
 There are no mandatory configuration options for the HRP.
+
 
 ## HRP as Needed
 
