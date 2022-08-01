@@ -1,5 +1,6 @@
 The process can be configured using the following mandatory and optional environment variables depending on the organization's role. Add the necessary environment variables to the `/opt/bpe/docker-compose.yml` file of your BPE.
 
+
 ## DIC Mandatory
 
 #### DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_BASE_URL
@@ -10,6 +11,7 @@ The process can be configured using the following mandatory and optional environ
 - **Example:** http://foo.bar/fhir
 - **Recommendation:** None
 - **Default:** not set by default
+
 
 ## COS Mandatory
 
@@ -31,7 +33,6 @@ openssl rsa -in cos_keypair.pem -pubout -out cos_public_key.pem
 openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in cos_keypair.pem -out cos_private_key.pem
 ```
 
-
 #### DE_MEDIZININFORMATIK_INITIATIVE_COS_PUBLIC_KEY
 - **Property:** de.medizininformatik.initiative.cos.public.key
 - **Required:** true
@@ -49,6 +50,7 @@ openssl pkcs8 -topk8 -inform PEM -outform PEM -nocrypt -in cos_keypair.pem -out 
 - **Example:** /run/secrets/cos_private_key.pem
 - **Recommendation:** Use docker secret file to configure
 - **Default:** not set by default
+
 
 ## DIC & COS as Needed
 
