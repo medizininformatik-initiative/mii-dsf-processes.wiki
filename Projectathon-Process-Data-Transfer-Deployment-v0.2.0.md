@@ -18,6 +18,23 @@ The process can be deployed by dropping and unpacking the [mii-dsf-process-proje
     sudo chown root:bpe mii-dsf-process-report-0.2.0.jar
     ```
 
+- Modify the process exclude config in `/opt/bpe/docker-compose.yml`:
+    - **DIC:**
+    ```diff
+    @@ -50,3 +50,3 @@
+           ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
+    -        medizininformatik-initiativede_dataReceive/0.1.0
+    +        medizininformatik-initiativede_dataReceive/0.2.0
+    ```
+    - **COS:**
+    ```diff
+    @@ -50,3 +50,3 @@
+           ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
+    -        medizininformatik-initiativede_dataSend/0.1.0
+    +        medizininformatik-initiativede_dataSend/0.2.0
+    ```
+
+    _Additional processes may be listed in your process exclude config._
 
 ## Configuration 
 
