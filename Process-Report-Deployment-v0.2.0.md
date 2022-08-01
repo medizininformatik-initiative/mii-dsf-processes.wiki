@@ -1,4 +1,4 @@
-The process can be deployed by dropping the [mii-dsf-process-report-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-report-0.2.0.jar) into the the DSF BPE folder `/opt/bpe/process`. The release notes of the process version 0.2.0 can be found [here](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/tag/v0.2.0).
+The process can be deployed by dropping the [mii-dsf-process-kds-report-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-kds-report-0.2.0.jar) into the the DSF BPE folder `/opt/bpe/process`. The release notes of the process version 0.2.0 can be found [here](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/tag/v0.2.0).
 
 
 ## Prerequisites
@@ -12,7 +12,7 @@ The process can be deployed by dropping the [mii-dsf-process-report-0.2.0.jar](h
 
 ## Deployment
 
-- Add the [mii-dsf-process-report-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-report-0.2.0.jar) to the DSF BPE folder `/opt/bpe/process`. Make sure the process is readable by the bpe user or group, for example by executing:  
+- Add the [mii-dsf-process-kds-report-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-kds-report-0.2.0.jar) to the DSF BPE folder `/opt/bpe/process`. Make sure the process is readable by the bpe user or group, for example by executing:  
     ```
     sudo chmod 440 mii-dsf-process-report-0.2.0.jar
     sudo chown root:bpe mii-dsf-process-report-0.2.0.jar
@@ -26,8 +26,8 @@ The process can be deployed by dropping the [mii-dsf-process-report-0.2.0.jar](h
 ## HRP after Configuration
 
 - Before a DIC can create and send a KDS report to the HRP, the search bundle on which the report is based must be provided. To do this, a search bundle must be loaded on the DSF FHIR server using a POST request to the URL <base-url>/fhir/Bundle. 
-- The search bundle can be found here: [MII Bundle-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-report/src/test/resources/fhir/Bundle). 
+- The search bundle can be found here: [MII Bundle-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-kds-report/src/test/resources/fhir/Bundle). 
 
 ## Starting the process
 
-- Example Task-Resources to start the **send process** and the **autostart process** as well as to stop the **autostart process** can be found here: [MII Task-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-report/src/test/resources/fhir/Task). 
+- Example Task-Resources to start the **send process** and the **autostart process** as well as to stop the **autostart process** can be found here: [MII Task-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-kds-report/src/test/resources/fhir/Task). 
