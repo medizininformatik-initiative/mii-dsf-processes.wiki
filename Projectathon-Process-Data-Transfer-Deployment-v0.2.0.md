@@ -1,4 +1,4 @@
-The process can be deployed by dropping and unpacking the [mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-projectathon-data-transfer-0.2.0.tar.gz) into the the DSF BPE folder `/opt/bpe/process`. The release notes of the process version 0.2.0 can be found [here](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/tag/v0.2.0).
+The process can be deployed by dropping and unpacking the [mii-dsf-process-projectathon-data-transfer-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-projectathon-data-transfer-0.2.0.jar) into the the DSF BPE folder `/opt/bpe/process`. The release notes of the process version 0.2.0 can be found [here](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/tag/v0.2.0).
 
 
 ## Prerequisites
