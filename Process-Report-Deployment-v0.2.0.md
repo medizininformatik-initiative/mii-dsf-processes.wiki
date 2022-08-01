@@ -18,6 +18,24 @@ The process can be deployed by dropping the [mii-dsf-process-kds-report-0.2.0.ja
     sudo chown root:bpe mii-dsf-process-report-0.2.0.jar
     ```
 
+- Modify the process exclude config in `/opt/bpe/docker-compose.yml`
+    - **DIC:**
+    ```diff
+    @@ -50,3 +50,3 @@
+           ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
+    +        medizininformatik-initiativede_kdsReportReceive/0.2.0
+    ```
+    - **HRP:**
+    ```diff
+    @@ -50,3 +50,3 @@
+           ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
+    +        medizininformatik-initiativede_kdsReportAutostart/0.2.0
+    +        medizininformatik-initiativede_kdsReportSend/0.2.0
+    ```
+
+
+    _Additional processes may be listed in your process exclude config._
+
 
 ## Configuration 
 
