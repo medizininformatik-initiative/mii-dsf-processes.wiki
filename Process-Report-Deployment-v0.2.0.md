@@ -17,7 +17,6 @@ The process can be deployed by dropping the [mii-dsf-process-kds-report-0.2.0.ja
     sudo chmod 440 mii-dsf-process-report-0.2.0.jar
     sudo chown root:bpe mii-dsf-process-report-0.2.0.jar
     ```
-
 - Modify the process exclude config in `/opt/bpe/docker-compose.yml`
     - **DIC:**
     ```diff
