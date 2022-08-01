@@ -5,6 +5,7 @@ to a Coordinating Site (COS, also called Data Management Site). The infrastructu
 
 The Data Transfer Process in `v0.2.0` is composed of 2 different subprocesses:
 
+
 ## Send Process
 
 The **send process** is used at a DIC to prepare and initiate data transmission of a specific projectathon projects result to a COS. This subprocess performs the following steps:
@@ -37,6 +38,7 @@ The **send process** can be started for the projects `WE-STORM` and `NT-proBNP` 
 
 [1]: <https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Bundle>
 [2]: <https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Task>
+
 
 ## Receive Process
 
