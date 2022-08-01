@@ -23,6 +23,21 @@ The process can be deployed by dropping and unpacking the [mii-process-projectat
     /opt/bpe/process/mii-process-projectathon-data-transfer-0.1.0/tika-core-2.3.0.jar
     ```
 - Delete the  *mii-process-projectathon-data-transfer-0.1.0.tar.gz* file from DSF BPE folder `/opt/bpe/process`. 
+- Modify the process exclude config in `/opt/bpe/docker-compose.yml`:
+    - **DIC:**
+    ```diff
+    @@ -50,3 +50,3 @@
+           ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
+    +        medizininformatik-initiativede_dataReceive/0.1.0
+    ```
+    - **COS:**
+    ```diff
+    @@ -50,3 +50,3 @@
+           ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED: |
+    +        medizininformatik-initiativede_dataSend/0.1.0
+    ```
+
+    _Additional processes may be listed in your process exclude config._
 
 
 ## Configuration 
