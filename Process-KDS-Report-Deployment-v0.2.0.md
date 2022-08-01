@@ -14,8 +14,8 @@ The process can be deployed by dropping the [mii-dsf-process-kds-report-0.2.0.ja
 
 - Add the [mii-dsf-process-kds-report-0.2.0.jar](https://github.com/medizininformatik-initiative/mii-dsf-processes/releases/download/v0.2.0/mii-dsf-process-kds-report-0.2.0.jar) to the DSF BPE folder `/opt/bpe/process`. Make sure the process is readable by the bpe user or group, for example by executing:  
     ```
-    sudo chmod 440 mii-dsf-process-report-0.2.0.jar
-    sudo chown root:bpe mii-dsf-process-report-0.2.0.jar
+    sudo chmod 440 mii-dsf-kds-process-report-0.2.0.jar
+    sudo chown root:bpe mii-dsf-kds-process-report-0.2.0.jar
     ```
 - Modify the process exclude config in `/opt/bpe/docker-compose.yml`
     - **DIC:**
