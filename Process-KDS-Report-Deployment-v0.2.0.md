@@ -48,4 +48,4 @@ The process can be deployed by dropping the [mii-dsf-process-kds-report-0.2.0.ja
 
 ## Starting the process
 
-- Example Task-Resources to start the **send process** and the **autostart process** as well as to stop the **autostart process** can be found here: [MII Task-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-kds-report/src/test/resources/fhir/Task). 
+- Example Task Resources to start the **send process** and the **autostart process** as well as to stop the **autostart process** can be found here: [KDS Report Task Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-kds-report/src/test/resources/fhir/Task). 
