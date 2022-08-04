@@ -38,7 +38,7 @@ The process can be deployed by dropping and unpacking the [mii-dsf-process-proje
 
 ## Configuration 
 
-- The configuration of the process is described [here](Projectathon-Process-Data-Transfer-Configuration-v0.2.0).
+- The configuration of the process is described [here](Process-Projectathon-Data-Transfer-Configuration-v0.2.0).
 
 
 ## Starting the process
