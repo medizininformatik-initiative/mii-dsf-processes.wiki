@@ -37,7 +37,7 @@ The process can be deployed by dropping the [mii-dsf-process-kds-report-0.2.0.ja
 
 ## Configuration 
 
-- The configuration of the process is described [here](Process-Report-Configuration-v0.2.0).
+- The configuration of the process is described [here](Process-KDS-Report-Configuration-v0.2.0).
 
 
 ## HRP after Configuration
