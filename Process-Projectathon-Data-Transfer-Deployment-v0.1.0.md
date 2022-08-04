@@ -42,7 +42,7 @@ The process can be deployed by dropping and unpacking the [mii-process-projectat
 
 ## Configuration 
 
-- The configuration of the process is described [here](Projectathon-Process-Data-Transfer-Configuration-v0.1.0).
+- The configuration of the process is described [here](Process-Projectathon-Data-Transfer-Configuration-v0.1.0).
 
 
 ## Starting the process
