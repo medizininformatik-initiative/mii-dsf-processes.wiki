@@ -43,5 +43,5 @@ The process can be deployed by dropping and unpacking the [mii-dsf-process-proje
 
 ## Starting the process
 
-- Transaction-Bundles with example DocumentReference and Binary-Resources can be found here: [MII Bundle-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Bundle). 
-- Example Task-Resources to start the **send** process can be found here: [MII Task-Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Task). 
+- Transaction Bundles with example DocumentReference and Binary-Resources can be found here: [Projectathon Data Transfer Bundle Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Bundle). 
+- Example Task Resources to start the **send** process can be found here: [Projectathon Data Transfer Task Resources](https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Task). 
