@@ -3,6 +3,7 @@ The process can be deployed by dropping and unpacking the [mii-process-projectat
 
 ## Prerequisites
 
+- DSF version 0.5.5 
 - The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the `.jar` file into the folder `/opt/bpe/plugin`. Make sure the file is readable by the bpe user or group, for example by executing:  
     ```
     sudo chmod 440 hapi-fhir-client-5.1.0.jar
