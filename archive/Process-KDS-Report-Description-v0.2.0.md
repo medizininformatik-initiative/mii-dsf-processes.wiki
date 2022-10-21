@@ -1,7 +1,7 @@
 This repository contains a Report Process to be used in order to send the monthly report about the implementation progress of the MII core data-set (KDS) from a Data Integration Center (DIC)
 to a Health Research Platform (HRP). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the Data Sharing Framework (DSF) for deployment and execution of the process.
 
-![Report: Process Figure](figures/report.png)
+![Report: Process Figure](figures/report-v0.2.0.png)
 
 The Report Process in `v0.2.0` is composed of 3 different subprocesses:
 

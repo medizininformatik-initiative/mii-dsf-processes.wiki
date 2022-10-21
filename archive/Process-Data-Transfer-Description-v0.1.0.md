@@ -1,10 +1,9 @@
 This repository contains a Data Transfer Process to be used in Projectathons in order to send data from a Data Integration Center (DIC)
 to a Coordinating Site (COS, also called Data Management Site). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the Data Sharing Framework (DSF) for deployment and execution of the process.
 
-![Projectathon Data Transfer: Process Figure](figures/data-transfer.png)
+![Projectathon Data Transfer: Process Figure](figures/data-transfer-v0.1.0.png)
 
-The Data Transfer Process in `v0.2.0` is composed of 2 different subprocesses:
-
+The Data Transfer Process in `v0.1.0` is composed of 2 different subprocesses:
 
 ## Send Process
 
@@ -38,7 +37,6 @@ The **send process** can be started for the projects `WE-STORM` and `NT-proBNP` 
 
 [1]: <https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Bundle>
 [2]: <https://github.com/medizininformatik-initiative/mii-dsf-processes/tree/main/mii-dsf-process-projectathon-data-transfer/src/test/resources/fhir/Task>
-
 
 ## Receive Process
 
