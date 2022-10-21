@@ -62,7 +62,7 @@ Deploying the data-sharing process plugin to the DSF involves copying the proces
 
 ## Configuration 
 
-- The configuration of the transfer-process is described [here](Process-Projectathon-Data-Sharing-Configuration-v0.3.0).
+- The configuration of the data-sharing process is described [here](Process-Projectathon-Data-Sharing-Configuration-v0.3.0).
 
 
 ## Preparations & Starting the Data-Sharing Coordinate Process
