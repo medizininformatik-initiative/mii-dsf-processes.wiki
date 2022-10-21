@@ -7,8 +7,8 @@
     <bpmn:messageFlow id="Flow_0x52bfk" sourceRef="sendMergeDataSharing" targetRef="mergeDataSharingStartEvent" />
     <bpmn:messageFlow id="Flow_18k9int" sourceRef="sendExecuteDataSharing" targetRef="Event_1r6owd6" />
     <bpmn:messageFlow id="Flow_0imqfiq" sourceRef="receiveDataSetEndEvent" targetRef="receiveReceivedDataSet" />
-    <bpmn:messageFlow id="Flow_1yxc0dc" sourceRef="sendMergedDataSetEndEvent" targetRef="receiveMergedDataSet" />
-    <bpmn:messageFlow id="Flow_1uzb99v" sourceRef="Event_1grpf2t" targetRef="receiveDataSet" />
+    <bpmn:messageFlow id="Flow_1hqr51r" sourceRef="sendDataSet" targetRef="receiveDataSet" />
+    <bpmn:messageFlow id="Flow_0plyksl" sourceRef="sendMergedDataSet" targetRef="receiveMergedDataSet" />
   </bpmn:collaboration>
   <bpmn:process id="Process_1ilfklz" isExecutable="true">
     <bpmn:startEvent id="coordinateDataSharingStartEvent" name="start coordinate data sharing process">
@@ -116,41 +116,6 @@
       <bpmn:outgoing>Flow_1vfcz6v</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_17tmwhi" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.message.SendInitializeNewProjectDataSharing" />
     </bpmn:intermediateThrowEvent>
-    <bpmn:endEvent id="sendMergedDataSetEndEvent" name="send merged data-set">
-      <bpmn:extensionElements>
-        <camunda:inputOutput>
-          <camunda:inputParameter name="instantiatesUri">http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing/#{version}</camunda:inputParameter>
-          <camunda:inputParameter name="messageName">sendMergedDataSet</camunda:inputParameter>
-          <camunda:inputParameter name="profile">http://medizininformatik-initiative.de/fhir/StructureDefinition/task-send-merged-data-set|#{version}</camunda:inputParameter>
-        </camunda:inputOutput>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1fqjwj9</bpmn:incoming>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_1vjx5ry" messageRef="Message_0qh9gr7" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.message.SendMergedDataSet" />
-    </bpmn:endEvent>
-    <bpmn:serviceTask id="Activity_0ejt1f1" name="select hrp target" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.SelectHrpTarget">
-      <bpmn:incoming>Flow_0nz9ktu</bpmn:incoming>
-      <bpmn:outgoing>Flow_1fqjwj9</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="checkQuestionnaireInput" name="check questionnaire input" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.CheckQuestionnaireMergedDataSetReleaseInput">
-      <bpmn:incoming>Flow_08vs89v</bpmn:incoming>
-      <bpmn:outgoing>Flow_0nz9ktu</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:userTask id="releaseDataSet" name="release merged data-set" camunda:formKey="http://medizininformatik-initiative.de/fhir/Questionnaire/release-merged-data-set|#{version}">
-      <bpmn:extensionElements>
-        <camunda:taskListener class="de.medizininformatik_initiative.process.projectathon.data_sharing.questionnaire.ReleaseMergedDataSetListener" event="create" />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_003vvug</bpmn:incoming>
-      <bpmn:incoming>Flow_0w2oqrg</bpmn:incoming>
-      <bpmn:outgoing>Flow_08vs89v</bpmn:outgoing>
-    </bpmn:userTask>
-    <bpmn:serviceTask id="Activity_0l14t49" name="communicate missing data-sets" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.CommunicateMissingDataSetsMerge">
-      <bpmn:incoming>Flow_1gl67x1</bpmn:incoming>
-      <bpmn:outgoing>Flow_003vvug</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:serviceTask id="handelErrorRelease" name="handle error" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.HandleErrorMergeRelease">
-      <bpmn:incoming>Flow_13y6pw1</bpmn:incoming>
-      <bpmn:outgoing>Flow_0w2oqrg</bpmn:outgoing>
-    </bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_1tzfud8">
       <bpmn:incoming>Flow_0usmzqr</bpmn:incoming>
       <bpmn:incoming>Flow_0touvfu</bpmn:incoming>
@@ -242,10 +207,6 @@
       <bpmn:sequenceFlow id="Flow_0lwqc8v" sourceRef="downloadDataSet" targetRef="decryptDataSet" />
       <bpmn:sequenceFlow id="SequenceFlow_1jv4kfm" sourceRef="receiveDataSetStartEvent" targetRef="receiveDataSet" />
     </bpmn:subProcess>
-    <bpmn:boundaryEvent id="Event_110n3cn" attachedToRef="checkQuestionnaireInput">
-      <bpmn:outgoing>Flow_13y6pw1</bpmn:outgoing>
-      <bpmn:errorEventDefinition id="ErrorEventDefinition_0jbuz5r" errorRef="Error_1me7w45" camunda:errorCodeVariable="mergeDataSharingError" />
-    </bpmn:boundaryEvent>
     <bpmn:boundaryEvent id="timerBoundaryEvent" attachedToRef="SubProcess_0szmntn">
       <bpmn:outgoing>Flow_0touvfu</bpmn:outgoing>
       <bpmn:timerEventDefinition id="TimerEventDefinition_1tbnu9y">
@@ -256,14 +217,70 @@
     <bpmn:sequenceFlow id="Flow_0ylde6i" sourceRef="prepareMerging" targetRef="initializeNewDmsProject" />
     <bpmn:sequenceFlow id="Flow_1vfcz6v" sourceRef="initializeNewDmsProject" targetRef="SubProcess_0szmntn" />
     <bpmn:sequenceFlow id="Flow_0usmzqr" sourceRef="SubProcess_0szmntn" targetRef="Gateway_1tzfud8" />
-    <bpmn:sequenceFlow id="Flow_1fqjwj9" sourceRef="Activity_0ejt1f1" targetRef="sendMergedDataSetEndEvent" />
-    <bpmn:sequenceFlow id="Flow_003vvug" sourceRef="Activity_0l14t49" targetRef="releaseDataSet" />
-    <bpmn:sequenceFlow id="Flow_0nz9ktu" sourceRef="checkQuestionnaireInput" targetRef="Activity_0ejt1f1" />
-    <bpmn:sequenceFlow id="Flow_0w2oqrg" sourceRef="handelErrorRelease" targetRef="releaseDataSet" />
-    <bpmn:sequenceFlow id="Flow_08vs89v" sourceRef="releaseDataSet" targetRef="checkQuestionnaireInput" />
-    <bpmn:sequenceFlow id="Flow_13y6pw1" sourceRef="Event_110n3cn" targetRef="handelErrorRelease" />
     <bpmn:sequenceFlow id="Flow_0touvfu" sourceRef="timerBoundaryEvent" targetRef="Gateway_1tzfud8" />
     <bpmn:sequenceFlow id="Flow_1gl67x1" sourceRef="Gateway_1tzfud8" targetRef="Activity_0l14t49" />
+    <bpmn:serviceTask id="Activity_0ejt1f1" name="select hrp target" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.SelectHrpTarget">
+      <bpmn:incoming>Flow_0nz9ktu</bpmn:incoming>
+      <bpmn:outgoing>Flow_19pluga</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="checkQuestionnaireInput" name="check questionnaire input" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.CheckQuestionnaireMergedDataSetReleaseInput">
+      <bpmn:incoming>Flow_08vs89v</bpmn:incoming>
+      <bpmn:outgoing>Flow_0nz9ktu</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="releaseDataSet" name="release merged data-set" camunda:formKey="http://medizininformatik-initiative.de/fhir/Questionnaire/release-merged-data-set|#{version}">
+      <bpmn:extensionElements>
+        <camunda:taskListener class="de.medizininformatik_initiative.process.projectathon.data_sharing.questionnaire.ReleaseMergedDataSetListener" event="create" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_003vvug</bpmn:incoming>
+      <bpmn:incoming>Flow_0w2oqrg</bpmn:incoming>
+      <bpmn:outgoing>Flow_08vs89v</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_0l14t49" name="communicate missing data-sets" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.CommunicateMissingDataSetsMerge">
+      <bpmn:incoming>Flow_1gl67x1</bpmn:incoming>
+      <bpmn:outgoing>Flow_003vvug</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="handelErrorRelease" name="handle error" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.merge.HandleErrorMergeRelease">
+      <bpmn:incoming>Flow_13y6pw1</bpmn:incoming>
+      <bpmn:incoming>Flow_0yacu2c</bpmn:incoming>
+      <bpmn:outgoing>Flow_0w2oqrg</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="Event_110n3cn" attachedToRef="checkQuestionnaireInput">
+      <bpmn:outgoing>Flow_13y6pw1</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_0jbuz5r" errorRef="Error_1me7w45" camunda:errorCodeVariable="mergeDataSharingError" />
+    </bpmn:boundaryEvent>
+    <bpmn:sendTask id="sendMergedDataSet" name="send merged data-set" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.message.SendMergedDataSet">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="instantiatesUri">http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing/#{version}</camunda:inputParameter>
+          <camunda:inputParameter name="messageName">sendReceivedDataSet</camunda:inputParameter>
+          <camunda:inputParameter name="profile">http://medizininformatik-initiative.de/fhir/StructureDefinition/task-send-received-data-set|#{version}</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_19pluga</bpmn:incoming>
+      <bpmn:outgoing>Flow_1qmpobl</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="mergeDataSharingEndEvent" name="end merge data sharing process">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="instantiatesUri">http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing/#{version}</camunda:inputParameter>
+          <camunda:inputParameter name="messageName">sendMergedDataSet</camunda:inputParameter>
+          <camunda:inputParameter name="profile">http://medizininformatik-initiative.de/fhir/StructureDefinition/task-send-merged-data-set|#{version}</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1qmpobl</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="sendMergedDataSetError" attachedToRef="sendMergedDataSet">
+      <bpmn:outgoing>Flow_0yacu2c</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_13ilwm4" errorRef="Error_0xv0ohi" camunda:errorCodeVariable="mergeReleaseDataSharingError" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="Flow_0nz9ktu" sourceRef="checkQuestionnaireInput" targetRef="Activity_0ejt1f1" />
+    <bpmn:sequenceFlow id="Flow_19pluga" sourceRef="Activity_0ejt1f1" targetRef="sendMergedDataSet" />
+    <bpmn:sequenceFlow id="Flow_08vs89v" sourceRef="releaseDataSet" targetRef="checkQuestionnaireInput" />
+    <bpmn:sequenceFlow id="Flow_003vvug" sourceRef="Activity_0l14t49" targetRef="releaseDataSet" />
+    <bpmn:sequenceFlow id="Flow_0w2oqrg" sourceRef="handelErrorRelease" targetRef="releaseDataSet" />
+    <bpmn:sequenceFlow id="Flow_13y6pw1" sourceRef="Event_110n3cn" targetRef="handelErrorRelease" />
+    <bpmn:sequenceFlow id="Flow_0yacu2c" sourceRef="sendMergedDataSetError" targetRef="handelErrorRelease" />
+    <bpmn:sequenceFlow id="Flow_1qmpobl" sourceRef="sendMergedDataSet" targetRef="mergeDataSharingEndEvent" />
     <bpmn:textAnnotation id="TextAnnotation_0o2v6o2">
       <bpmn:text>During process deployment: Stores a public-key Bundle on the COS DSF FHIR server (if not already exists) to be used by a DIC for encryption of project results to be transmitted</bpmn:text>
     </bpmn:textAnnotation>
@@ -292,6 +309,7 @@
       <bpmn:incoming>Flow_18rel82</bpmn:incoming>
       <bpmn:incoming>Flow_0i3g4bd</bpmn:incoming>
       <bpmn:incoming>Flow_0ex6ks8</bpmn:incoming>
+      <bpmn:incoming>Flow_0zhc7oe</bpmn:incoming>
       <bpmn:outgoing>Flow_1cltx4i</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_14r3dk6" name="check questionnaire input" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.execute.CheckQuestionnaireDataSetReleaseInput">
@@ -320,34 +338,8 @@
     </bpmn:serviceTask>
     <bpmn:serviceTask id="Activity_06j03f6" name="store data-set for target" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.execute.StoreDataSet">
       <bpmn:incoming>Flow_0ntq6qq</bpmn:incoming>
-      <bpmn:outgoing>Flow_0sqwhmq</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0amntwd</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:intermediateThrowEvent id="Event_1grpf2t" name="send data-set">
-      <bpmn:extensionElements>
-        <camunda:inputOutput>
-          <camunda:inputParameter name="instantiatesUri">http://medizininformatik-initiative.de/bpe/Process/mergeDataSharing/#{version}</camunda:inputParameter>
-          <camunda:inputParameter name="messageName">sendDataSet</camunda:inputParameter>
-          <camunda:inputParameter name="profile">http://medizininformatik-initiative.de/fhir/StructureDefinition/task-send-data-set|#{version}</camunda:inputParameter>
-        </camunda:inputOutput>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_0sqwhmq</bpmn:incoming>
-      <bpmn:outgoing>Flow_1lqzhsn</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_1a2lnfx" messageRef="Message_1wz2knv" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.message.SendDataSet" />
-    </bpmn:intermediateThrowEvent>
-    <bpmn:intermediateCatchEvent id="Event_1cvo1fg" name="wait for retrieval by target">
-      <bpmn:incoming>Flow_1lqzhsn</bpmn:incoming>
-      <bpmn:outgoing>Flow_06jyqp8</bpmn:outgoing>
-      <bpmn:timerEventDefinition id="TimerEventDefinition_0b1eyls">
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT20M</bpmn:timeDuration>
-      </bpmn:timerEventDefinition>
-    </bpmn:intermediateCatchEvent>
-    <bpmn:serviceTask id="Activity_03loydb" name="delete data-set" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.execute.DeleteDataSet">
-      <bpmn:incoming>Flow_06jyqp8</bpmn:incoming>
-      <bpmn:outgoing>Flow_1n5fmr1</bpmn:outgoing>
-    </bpmn:serviceTask>
-    <bpmn:endEvent id="Event_1xf86sl" name="end execute data sharing process">
-      <bpmn:incoming>Flow_1n5fmr1</bpmn:incoming>
-    </bpmn:endEvent>
     <bpmn:boundaryEvent id="Event_065fv4k" attachedToRef="Activity_14r3dk6">
       <bpmn:outgoing>Flow_0ex6ks8</bpmn:outgoing>
       <bpmn:errorEventDefinition id="ErrorEventDefinition_1ro0ykj" errorRef="Error_119lbou" camunda:errorCodeVariable="executeDataSharingError" />
@@ -380,8 +372,6 @@
     <bpmn:sequenceFlow id="Flow_1aiop3w" sourceRef="Activity_04mmnk7" targetRef="Activity_0kfxrcz" />
     <bpmn:sequenceFlow id="Flow_1s5rcoy" sourceRef="Activity_0kfxrcz" targetRef="Activity_0p2eptf" />
     <bpmn:sequenceFlow id="Flow_0ntq6qq" sourceRef="Activity_0p2eptf" targetRef="Activity_06j03f6" />
-    <bpmn:sequenceFlow id="Flow_0sqwhmq" sourceRef="Activity_06j03f6" targetRef="Event_1grpf2t" />
-    <bpmn:sequenceFlow id="Flow_1lqzhsn" sourceRef="Event_1grpf2t" targetRef="Event_1cvo1fg" />
     <bpmn:sequenceFlow id="Flow_06jyqp8" sourceRef="Event_1cvo1fg" targetRef="Activity_03loydb" />
     <bpmn:sequenceFlow id="Flow_1n5fmr1" sourceRef="Activity_03loydb" targetRef="Event_1xf86sl" />
     <bpmn:sequenceFlow id="Flow_1cltx4i" sourceRef="Activity_0a5sk2x" targetRef="Activity_1w803a1" />
@@ -392,6 +382,43 @@
     <bpmn:sequenceFlow id="Flow_18rel82" sourceRef="Event_1nzmjhr" targetRef="Activity_0a5sk2x" />
     <bpmn:sequenceFlow id="Flow_0i3g4bd" sourceRef="Event_1jyd5z1" targetRef="Activity_0a5sk2x" />
     <bpmn:sequenceFlow id="Flow_0ex6ks8" sourceRef="Event_065fv4k" targetRef="Activity_0a5sk2x" />
+    <bpmn:sequenceFlow id="Flow_0mill5i" sourceRef="Event_0gw37xg" targetRef="deleteDataSetErrorSend" />
+    <bpmn:endEvent id="Event_1xf86sl" name="end execute data sharing process">
+      <bpmn:incoming>Flow_1n5fmr1</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_03loydb" name="delete data-set" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.execute.DeleteDataSet">
+      <bpmn:incoming>Flow_06jyqp8</bpmn:incoming>
+      <bpmn:outgoing>Flow_1n5fmr1</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="sendDataSet" name="send data-set" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.message.SendDataSet">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="instantiatesUri">http://medizininformatik-initiative.de/bpe/Process/mergeDataSharing/#{version}</camunda:inputParameter>
+          <camunda:inputParameter name="messageName">sendDataSet</camunda:inputParameter>
+          <camunda:inputParameter name="profile">http://medizininformatik-initiative.de/fhir/StructureDefinition/task-send-data-set|#{version}</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0amntwd</bpmn:incoming>
+      <bpmn:outgoing>Flow_0yld9jo</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:boundaryEvent id="Event_0gw37xg" attachedToRef="sendDataSet">
+      <bpmn:outgoing>Flow_0mill5i</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="ErrorEventDefinition_0g01vrv" errorRef="Error_0q3eg9c" camunda:errorCodeVariable="executeDataSharingError" />
+    </bpmn:boundaryEvent>
+    <bpmn:serviceTask id="deleteDataSetErrorSend" name="delete data-set" camunda:class="de.medizininformatik_initiative.process.projectathon.data_sharing.service.execute.DeleteDataSet">
+      <bpmn:incoming>Flow_0mill5i</bpmn:incoming>
+      <bpmn:outgoing>Flow_0zhc7oe</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0amntwd" sourceRef="Activity_06j03f6" targetRef="sendDataSet" />
+    <bpmn:sequenceFlow id="Flow_0yld9jo" sourceRef="sendDataSet" targetRef="Event_1cvo1fg" />
+    <bpmn:intermediateCatchEvent id="Event_1cvo1fg" name="wait for retrieval by target">
+      <bpmn:incoming>Flow_0yld9jo</bpmn:incoming>
+      <bpmn:outgoing>Flow_06jyqp8</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_0b1eyls">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT20M</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_0zhc7oe" sourceRef="deleteDataSetErrorSend" targetRef="Activity_0a5sk2x" />
   </bpmn:process>
   <bpmn:message id="Message_0hdsoxx" name="coordinateDataSharing" />
   <bpmn:message id="Message_1ldcm6m" name="sendMergedDataSet" />
@@ -413,6 +440,8 @@
   <bpmn:error id="Error_07xhlul" name="executeDataSharingError" errorCode="executeDataSharingError" />
   <bpmn:error id="Error_06hbpln" name="executeDataSharingError" errorCode="executeDataSharingError" />
   <bpmn:error id="Error_119lbou" name="executeDataSharingError" errorCode="executeDataSharingError" />
+  <bpmn:error id="Error_0q3eg9c" name="executeDataSharingError" errorCode="executeDataSharingError" />
+  <bpmn:error id="Error_0xv0ohi" name="mergeReleaseDataSharingError" errorCode="mergeReleaseDataSharingError" />
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1rwtkqk">
       <bpmndi:BPMNShape id="Participant_1c9qvnx_di" bpmnElement="Participant_1c9qvnx" isHorizontal="true">
@@ -527,42 +556,17 @@
         <dc:Bounds x="1423" y="125" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Participant_0dfaw3r_di" bpmnElement="Participant_0dfaw3r" isHorizontal="true">
-        <dc:Bounds x="152" y="480" width="2128" height="560" />
+        <dc:Bounds x="152" y="480" width="2208" height="560" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_1gl67x1_di" bpmnElement="Flow_1gl67x1">
         <di:waypoint x="1126" y="840" />
-        <di:waypoint x="1590" y="840" />
+        <di:waypoint x="1480" y="840" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0touvfu_di" bpmnElement="Flow_0touvfu">
         <di:waypoint x="1020" y="771" />
         <di:waypoint x="1020" y="840" />
         <di:waypoint x="1076" y="840" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_13y6pw1_di" bpmnElement="Flow_13y6pw1">
-        <di:waypoint x="1990" y="898" />
-        <di:waypoint x="1990" y="960" />
-        <di:waypoint x="1850" y="960" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_08vs89v_di" bpmnElement="Flow_08vs89v">
-        <di:waypoint x="1850" y="840" />
-        <di:waypoint x="1890" y="840" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0w2oqrg_di" bpmnElement="Flow_0w2oqrg">
-        <di:waypoint x="1800" y="920" />
-        <di:waypoint x="1800" y="880" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0nz9ktu_di" bpmnElement="Flow_0nz9ktu">
-        <di:waypoint x="1990" y="840" />
-        <di:waypoint x="2040" y="840" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_003vvug_di" bpmnElement="Flow_003vvug">
-        <di:waypoint x="1690" y="840" />
-        <di:waypoint x="1750" y="840" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1fqjwj9_di" bpmnElement="Flow_1fqjwj9">
-        <di:waypoint x="2140" y="840" />
-        <di:waypoint x="2192" y="840" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0usmzqr_di" bpmnElement="Flow_0usmzqr">
         <di:waypoint x="1101" y="753" />
@@ -580,6 +584,40 @@
         <di:waypoint x="254" y="570" />
         <di:waypoint x="306" y="570" />
       </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0nz9ktu_di" bpmnElement="Flow_0nz9ktu">
+        <di:waypoint x="1880" y="840" />
+        <di:waypoint x="1930" y="840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19pluga_di" bpmnElement="Flow_19pluga">
+        <di:waypoint x="2030" y="840" />
+        <di:waypoint x="2080" y="840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08vs89v_di" bpmnElement="Flow_08vs89v">
+        <di:waypoint x="1740" y="840" />
+        <di:waypoint x="1780" y="840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_003vvug_di" bpmnElement="Flow_003vvug">
+        <di:waypoint x="1580" y="840" />
+        <di:waypoint x="1640" y="840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0w2oqrg_di" bpmnElement="Flow_0w2oqrg">
+        <di:waypoint x="1690" y="920" />
+        <di:waypoint x="1690" y="880" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13y6pw1_di" bpmnElement="Flow_13y6pw1">
+        <di:waypoint x="1880" y="898" />
+        <di:waypoint x="1880" y="960" />
+        <di:waypoint x="1740" y="960" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0yacu2c_di" bpmnElement="Flow_0yacu2c">
+        <di:waypoint x="2180" y="898" />
+        <di:waypoint x="2180" y="960" />
+        <di:waypoint x="1740" y="960" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qmpobl_di" bpmnElement="Flow_1qmpobl">
+        <di:waypoint x="2180" y="840" />
+        <di:waypoint x="2242" y="840" />
+      </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_1ol3zgp" bpmnElement="mergeDataSharingStartEvent">
         <dc:Bounds x="218" y="552" width="36" height="36" />
         <bpmndi:BPMNLabel>
@@ -596,34 +634,38 @@
           <dc:Bounds x="423" y="595" width="90" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_18ii2b8_di" bpmnElement="sendMergedDataSetEndEvent">
-        <dc:Bounds x="2192" y="822" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="2178" y="865" width="65" height="27" />
-        </bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="Gateway_1tzfud8_di" bpmnElement="Gateway_1tzfud8" isMarkerVisible="true">
+        <dc:Bounds x="1076" y="815" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1q6hi9d" bpmnElement="Activity_0ejt1f1">
-        <dc:Bounds x="2040" y="800" width="100" height="80" />
+        <dc:Bounds x="1930" y="800" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1bmf1yx_di" bpmnElement="checkQuestionnaireInput">
-        <dc:Bounds x="1890" y="800" width="100" height="80" />
+        <dc:Bounds x="1780" y="800" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_05s8gly_di" bpmnElement="releaseDataSet">
-        <dc:Bounds x="1750" y="800" width="100" height="80" />
+        <dc:Bounds x="1640" y="800" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1guwjw0_di" bpmnElement="Activity_0l14t49">
-        <dc:Bounds x="1590" y="800" width="100" height="80" />
+        <dc:Bounds x="1480" y="800" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0ywdtsd_di" bpmnElement="handelErrorRelease">
-        <dc:Bounds x="1750" y="920" width="100" height="80" />
+        <dc:Bounds x="1640" y="920" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_1tzfud8_di" bpmnElement="Gateway_1tzfud8" isMarkerVisible="true">
-        <dc:Bounds x="1076" y="815" width="50" height="50" />
+      <bpmndi:BPMNShape id="Activity_0pz2fao_di" bpmnElement="sendMergedDataSet">
+        <dc:Bounds x="2080" y="800" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_030h1vo_di" bpmnElement="mergeDataSharingEndEvent">
+        <dc:Bounds x="2242" y="822" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2222" y="865" width="78" height="27" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SubProcess_0szmntn_di" bpmnElement="SubProcess_0szmntn" isExpanded="true">
         <dc:Bounds x="536" y="510" width="1130" height="243" />
@@ -741,10 +783,13 @@
         <dc:Bounds x="1002" y="735" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_04vx4i8" bpmnElement="Event_110n3cn">
-        <dc:Bounds x="1972" y="862" width="36" height="36" />
+        <dc:Bounds x="1862" y="862" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1up6q4m" bpmnElement="sendMergedDataSetError">
+        <dc:Bounds x="2162" y="862" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Participant_0fcm2rv_di" bpmnElement="Participant_0fcm2rv" isHorizontal="true">
-        <dc:Bounds x="152" y="1100" width="2138" height="260" />
+        <dc:Bounds x="152" y="1100" width="2208" height="260" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="BPMNEdge_12b5cnr" bpmnElement="Flow_0ex6ks8">
@@ -786,20 +831,12 @@
         <di:waypoint x="540" y="1220" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_0dl6q9d" bpmnElement="Flow_1n5fmr1">
-        <di:waypoint x="2130" y="1180" />
-        <di:waypoint x="2192" y="1180" />
+        <di:waypoint x="2190" y="1180" />
+        <di:waypoint x="2252" y="1180" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_0r24lhx" bpmnElement="Flow_06jyqp8">
-        <di:waypoint x="1968" y="1180" />
-        <di:waypoint x="2030" y="1180" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_14wwmmm" bpmnElement="Flow_1lqzhsn">
-        <di:waypoint x="1858" y="1180" />
-        <di:waypoint x="1932" y="1180" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="BPMNEdge_1pbbhbj" bpmnElement="Flow_0sqwhmq">
-        <di:waypoint x="1750" y="1180" />
-        <di:waypoint x="1822" y="1180" />
+        <di:waypoint x="2018" y="1180" />
+        <di:waypoint x="2090" y="1180" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_02im1t3" bpmnElement="Flow_0ntq6qq">
         <di:waypoint x="1590" y="1180" />
@@ -832,6 +869,23 @@
       <bpmndi:BPMNEdge id="BPMNEdge_00fuw0c" bpmnElement="Flow_1k6c5j9">
         <di:waypoint x="288" y="1180" />
         <di:waypoint x="350" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0mill5i_di" bpmnElement="Flow_0mill5i">
+        <di:waypoint x="1920" y="1238" />
+        <di:waypoint x="1920" y="1293" />
+        <di:waypoint x="1880" y="1293" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0amntwd_di" bpmnElement="Flow_0amntwd">
+        <di:waypoint x="1750" y="1180" />
+        <di:waypoint x="1820" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0yld9jo_di" bpmnElement="Flow_0yld9jo">
+        <di:waypoint x="1920" y="1180" />
+        <di:waypoint x="1982" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0zhc7oe_di" bpmnElement="Flow_0zhc7oe">
+        <di:waypoint x="1780" y="1293" />
+        <di:waypoint x="590" y="1293" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="BPMNShape_0ewvlqu" bpmnElement="Event_1r6owd6">
         <dc:Bounds x="252" y="1162" width="36" height="36" />
@@ -874,25 +928,26 @@
       <bpmndi:BPMNShape id="BPMNShape_14brdfa" bpmnElement="Activity_06j03f6">
         <dc:Bounds x="1650" y="1140" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_0oshbi2" bpmnElement="Event_1grpf2t">
-        <dc:Bounds x="1822" y="1162" width="36" height="36" />
+      <bpmndi:BPMNShape id="BPMNShape_1ky9pbp" bpmnElement="Event_1xf86sl">
+        <dc:Bounds x="2252" y="1162" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1807" y="1205" width="67" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_1rpfibz" bpmnElement="Event_1cvo1fg">
-        <dc:Bounds x="1932" y="1162" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1912" y="1205" width="78" height="27" />
+          <dc:Bounds x="2228" y="1205" width="85" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_18xu1to" bpmnElement="Activity_03loydb">
-        <dc:Bounds x="2030" y="1140" width="100" height="80" />
+        <dc:Bounds x="2090" y="1140" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_1ky9pbp" bpmnElement="Event_1xf86sl">
-        <dc:Bounds x="2192" y="1162" width="36" height="36" />
+      <bpmndi:BPMNShape id="Activity_10fd0qd_di" bpmnElement="sendDataSet">
+        <dc:Bounds x="1820" y="1140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0bhxjae" bpmnElement="deleteDataSetErrorSend">
+        <dc:Bounds x="1780" y="1253" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1rpfibz" bpmnElement="Event_1cvo1fg">
+        <dc:Bounds x="1982" y="1162" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="2168" y="1205" width="85" height="27" />
+          <dc:Bounds x="1962" y="1205" width="78" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1e4waow" bpmnElement="Event_1jyd5z1">
@@ -912,6 +967,9 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_0pvb753" bpmnElement="Event_065fv4k">
         <dc:Bounds x="732" y="1202" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0jbq8s0" bpmnElement="Event_0gw37xg">
+        <dc:Bounds x="1902" y="1202" width="36" height="36" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0x52bfk_di" bpmnElement="Flow_0x52bfk">
         <di:waypoint x="863" y="302" />
@@ -933,17 +991,17 @@
         <di:waypoint x="1183" y="450" />
         <di:waypoint x="1183" y="373" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1yxc0dc_di" bpmnElement="Flow_1yxc0dc">
-        <di:waypoint x="2210" y="822" />
-        <di:waypoint x="2210" y="240" />
-        <di:waypoint x="1240" y="240" />
-        <di:waypoint x="1194" y="179" />
+      <bpmndi:BPMNEdge id="Flow_1hqr51r_di" bpmnElement="Flow_1hqr51r">
+        <di:waypoint x="1870" y="1140" />
+        <di:waypoint x="1870" y="1070" />
+        <di:waypoint x="710" y="1070" />
+        <di:waypoint x="710" y="610" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1uzb99v_di" bpmnElement="Flow_1uzb99v">
-        <di:waypoint x="1840" y="1162" />
-        <di:waypoint x="1840" y="1070" />
-        <di:waypoint x="706" y="1070" />
-        <di:waypoint x="706" y="610" />
+      <bpmndi:BPMNEdge id="Flow_0plyksl_di" bpmnElement="Flow_0plyksl">
+        <di:waypoint x="2130" y="800" />
+        <di:waypoint x="2130" y="240" />
+        <di:waypoint x="1250" y="240" />
+        <di:waypoint x="1195" y="178" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
