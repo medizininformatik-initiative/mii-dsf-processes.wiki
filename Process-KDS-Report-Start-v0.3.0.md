@@ -12,7 +12,7 @@ The HRP DSF FHIR server needs to be prepared with the Search Bundle on which the
 To send the Search Bundle resource to the HRP DSF FHIR server, the following cURL command could be used:
 
 ```shell
-curl -X PUT
+curl -X PUT \
 --cert client-certificate.pem \
 --key client-certificate_private-key.pem \
 -H "Accept: application/fhir+xml" -H "Content-Type: application/fhir+xml" \
