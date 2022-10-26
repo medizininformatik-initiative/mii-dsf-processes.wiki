@@ -15,7 +15,7 @@ The DIC KDS FHIR store needs to be prepared with the data that should be transmi
 To send the Transaction Bundle to a KDS FHIR store with basic authentication, the following cURL command could be used:
 
 ```shell
-curl 
+curl \
 -u "<username>:<password>" \ 
 -H "Accept: application/fhir+xml" -H "Content-Type: application/fhir+xml" \
 -d @transaction-bundle.xml \
@@ -155,7 +155,7 @@ To start the data-transfer send process, a Task resource like the following exam
 To send the Task resource to the DIC DSF FHIR server, the following cURL command could be used:
 
 ```shell
-curl 
+curl \
 --cert client-certificate.pem \
 --key client-certificate_private-key.pem \
 -H "Accept: application/fhir+xml" -H "Content-Type: application/fhir+xml" \
