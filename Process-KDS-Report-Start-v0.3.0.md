@@ -37,7 +37,7 @@ To start/stop the KDS report autostart process and to start the KDS report send 
 To send the Task resource to the DIC DSF FHIR server, the following cURL command could be used:
 
 ```shell
-curl 
+curl \
 --cert client-certificate.pem \
 --key client-certificate_private-key.pem \
 -H "Accept: application/fhir+xml" -H "Content-Type: application/fhir+xml" \
