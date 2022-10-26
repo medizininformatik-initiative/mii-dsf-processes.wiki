@@ -25,7 +25,7 @@ Before answering the manual user tasks *release-data-set* requiring input in the
 To send the Transaction Bundle to a KDS FHIR store with basic authentication, the following cURL command could be used:
 
 ```shell
-curl 
+curl \
 -u "<username>:<password>" \ 
 -H "Accept: application/fhir+xml" -H "Content-Type: application/fhir+xml" \
 -d @transaction-bundle.xml \
@@ -165,7 +165,7 @@ To start the data-sharing coordinate process, a Task resource like the following
 To send the Task resource to the DIC DSF FHIR server, the following cURL command could be used:
 
 ```shell
-curl 
+curl \
 --cert client-certificate.pem \
 --key client-certificate_private-key.pem \
 -H "Accept: application/fhir+xml" -H "Content-Type: application/fhir+xml" \
