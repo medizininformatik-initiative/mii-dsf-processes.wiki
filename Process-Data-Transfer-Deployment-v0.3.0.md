@@ -55,9 +55,9 @@ Deploying the data-transfer process plugin to the DSF involves copying the proce
 
 ## Configuration 
 
-- The configuration of the transfer-process is described [here](Process-Projectathon-Data-Transfer-Configuration-v0.3.0).
+- The configuration of the transfer-process is described [here](Process-Data-Transfer-Configuration-v0.3.0).
 
 
 ## Preparations & Starting the Data-Transfer Send Process
 
-- How to prepare the DIC KDS FHIR store and how to start the data-transfer send process at a DIC is described [here](Process-Projectathon-Data-Transfer-Start-v0.3.0).
+- How to prepare the DIC KDS FHIR store and how to start the data-transfer send process at a DIC is described [here](Process-Data-Transfer-Start-v0.3.0).
