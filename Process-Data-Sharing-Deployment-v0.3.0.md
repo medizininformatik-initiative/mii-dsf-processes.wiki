@@ -62,9 +62,9 @@ Deploying the data-sharing process plugin to the DSF involves copying the proces
 
 ## Configuration 
 
-- The configuration of the data-sharing process is described [here](Process-Projectathon-Data-Sharing-Configuration-v0.3.0).
+- The configuration of the data-sharing process is described [here](Process-Data-Sharing-Configuration-v0.3.0).
 
 
 ## Preparations & Starting the Data-Sharing Coordinate Process
 
-- How to prepare the DIC KDS FHIR store before answering a manual user task and how to start the data-sharing coordinate process at a HRP is described [here](Process-Projectathon-Data-Sharing-Start-v0.3.0).
+- How to prepare the DIC KDS FHIR store before answering a manual user task and how to start the data-sharing coordinate process at a HRP is described [here](Process-Data-Sharing-Start-v0.3.0).
