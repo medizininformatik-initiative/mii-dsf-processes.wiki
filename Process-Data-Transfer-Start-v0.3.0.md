@@ -10,7 +10,11 @@ It is important to differentiate between the *DSF FHIR server* and the *KDS FHIR
 
 ## DIC: Prepare KDS FHIR Store
 
-The DIC KDS FHIR store needs to be prepared with the data that should be transmitted to the COS. Therefore, upload a Transaction Bundle like the following examples containing a DocumentReference resource and a linked Binary or Bundle as attachment resource. Please replace all placeholders in the form `<REPLACE-WITH-...`>.
+The DIC KDS FHIR store needs to be prepared with the data-set that should be transmitted to the COS. 
+
+*Caution: The following steps for DIC KDS FHIR Store preparation can be omitted if you are using the provided script for data extraction, pseudonymization and data-set upload.* 
+
+To prepare your DIC KDS FHIR store manually, upload a Transaction Bundle like the following examples containing a DocumentReference resource and a linked Binary or Bundle as attachment resource. Please replace all placeholders in the form `<REPLACE-WITH-...`>.
 
 To send the Transaction Bundle to a KDS FHIR store with basic authentication, the following cURL command could be used:
 
