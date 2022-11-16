@@ -65,7 +65,7 @@ The individual parts of the command have the following meaning:
 	<instantiatesUri value="http://medizininformatik-initiative.de/bpe/Process/kdsReportSend/0.3.1"/>
 	<status value="requested"/>
 	<intent value="order"/>
-	<!-- Example: <authoredOn value="2022-10-21T15:00:00+02:00"/> -->
+	<!-- Example: <authoredOn value="2022-11-16T15:00:00+01:00"/> -->
 	<authoredOn value="<REPLACE-WITH-DATE-AND-TIME>"/>
 	<requester>
 		<type value="Organization"/>
@@ -108,7 +108,7 @@ The individual parts of the command have the following meaning:
 	<instantiatesUri value="http://medizininformatik-initiative.de/bpe/Process/kdsReportAutostart/0.3.1"/>
 	<status value="requested"/>
 	<intent value="order"/>
-	<!-- Example: <authoredOn value="2022-10-21T15:00:00+02:00"/> -->
+	<!-- Example: <authoredOn value="2022-11-16T15:00:00+01:00"/> -->
 	<authoredOn value="<REPLACE-WITH-DATE-AND-TIME>"/>
 	<requester>
 		<type value="Organization"/>
@@ -163,7 +163,7 @@ The individual parts of the command have the following meaning:
 	<instantiatesUri value="http://medizininformatik-initiative.de/bpe/Process/kdsReportAutostart/0.3.1"/>
 	<status value="requested"/>
 	<intent value="order"/>
-	<!-- Example: <authoredOn value="2022-10-21T15:00:00+02:00"/> -->
+	<!-- Example: <authoredOn value="2022-11-16T15:00:00+01:00"/> -->
 	<authoredOn value="<REPLACE-WITH-DATE-AND-TIME>"/>
 	<requester>
 		<type value="Organization"/>

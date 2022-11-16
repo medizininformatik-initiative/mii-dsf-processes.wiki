@@ -71,7 +71,7 @@ The individual parts of the command have the following meaning:
 						<value value="<REPLACE-WITH-YOUR-ORGANIZATION-IDENTIFIER>"/>
 					</identifier>
 				</author>
-				<!-- Example: <date value="2022-10-21T15:00:00+02:00"/> -->
+				<!-- Example: <date value="2022-11-16T15:00:00+01:00"/> -->
 				<date value="<REPLACE-WITH-DATE-TIME>"/>
 				<content>
 					<attachment>
@@ -130,7 +130,7 @@ The individual parts of the command have the following meaning:
 						<value value="<REPLACE-WITH-YOUR-ORGANIZATION-IDENTIFIER>"/>
 					</identifier>
 				</author>
-				<!-- Example: <date value="2022-10-21T15:00:00+02:00"/> -->
+				<!-- Example: <date value="2022-11-16T15:00:00+01:00"/> -->
 				<date value="<REPLACE-WITH-DATE-TIME>"/>
 				<content>
 					<attachment>
@@ -198,7 +198,7 @@ The individual parts of the command have the following meaning:
    <instantiatesUri value="http://medizininformatik-initiative.de/bpe/Process/coordinateDataSharing/0.3.1"/>
    <status value="requested"/>
    <intent value="order"/>
-   <!-- Example: <authoredOn value="2022-10-21T15:00:00+02:00"/> -->
+   <!-- Example: <authoredOn value="2022-11-16T15:00:00+01:00"/> -->
    <authoredOn value="<REPLACE-WITH-DATE-TIME>"/>
    <requester>
       <type value="Organization"/>
