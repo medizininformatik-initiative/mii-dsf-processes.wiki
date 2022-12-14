@@ -212,7 +212,7 @@ The individual parts of the command have the following meaning:
          <identifier>
             <system value="http://highmed.org/sid/organization-identifier"/>
             <!-- Example: <value value="ukhd.de"/> -->
-			  <value value="<REPLACE-WITH-YOUR-ORGANIZATION-IDENTIFIER>"/>
+            <value value="<REPLACE-WITH-YOUR-ORGANIZATION-IDENTIFIER>"/>
          </identifier>
       </recipient>
    </restriction>
@@ -238,7 +238,7 @@ The individual parts of the command have the following meaning:
             <system value="http://highmed.org/sid/organization-identifier"/>
             <!-- Example: <value value="uniklinikum-leipzig.de"/> -->
             <!-- Example: <value value="ukdd.de"/> -->
-			  <value value="<REPLACE-WITH-COS-IDENTIFIER>"/>
+            <value value="<REPLACE-WITH-COS-IDENTIFIER>"/>
          </identifier>
       </valueReference>
    </input>
@@ -252,9 +252,9 @@ The individual parts of the command have the following meaning:
       <valueIdentifier>
             <system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
             <!-- Example: <value value="VHF-MI-dezentral"/> -->
-         	  <!-- Example: <value value="VHF-MI-2-zentral"/> -->
+            <!-- Example: <value value="VHF-MI-2-zentral"/> -->
             <!-- Example: <value value="POLAR_DABI"/> -->
-			  <value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
+            <value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
       </valueIdentifier>
    </input>
 </Task>
