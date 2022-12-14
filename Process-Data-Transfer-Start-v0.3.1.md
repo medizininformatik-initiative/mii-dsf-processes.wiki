@@ -51,7 +51,7 @@ To encode the results in a csv file as base64 format, the following command coul
 				<masterIdentifier>
 					<system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
 					<!-- Example: <value value="VHF-MI-dezentral"/> -->
-         			<!-- Example: <value value="POLAR_DABI"/> -->
+					<!-- Example: <value value="POLAR_DABI"/> -->
 					<value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 				</masterIdentifier>
 				<status value="current"/>
@@ -68,7 +68,7 @@ To encode the results in a csv file as base64 format, the following command coul
 				<date value="<REPLACE-WITH-DATE-TIME>"/>
 				<content>
 					<attachment>
-					   <!-- Example: <contentType value="text/csv"/> -->
+						<!-- Example: <contentType value="text/csv"/> -->
 						<contentType value="<REPLACE-WITH-CONTENT-TYPE>"/>
 						<url value="urn:uuid:2b7267f6-fd7c-481a-b5ec-52f55dfc49bi"/>
 					</attachment>
@@ -77,7 +77,7 @@ To encode the results in a csv file as base64 format, the following command coul
 		</resource>
 		<request>
 			<method value="PUT"/>
-			<<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|VHF-MI-dezentral"/> -->
+			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|VHF-MI-dezentral"/> -->
 			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|POLAR_DABI"/> -->
 			<url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 		</request>
