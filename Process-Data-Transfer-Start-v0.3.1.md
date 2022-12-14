@@ -12,8 +12,6 @@ It is important to differentiate between the *DSF FHIR server* and the *KDS FHIR
 
 The DIC KDS FHIR store needs to be prepared with the data-set that should be transmitted to the COS. 
 
-*Caution: The following steps for DIC KDS FHIR Store preparation can be omitted if you are using the provided script for data extraction, pseudonymization and data-set upload.* 
-
 To prepare your DIC KDS FHIR store manually, upload a Transaction Bundle like the following examples containing a DocumentReference resource and a linked Binary or Bundle as attachment resource. Please replace all placeholders in the form `<REPLACE-WITH-...`>.
 
 To send the Transaction Bundle to a KDS FHIR store with basic authentication, the following cURL command could be used:
@@ -35,9 +33,13 @@ The individual parts of the command have the following meaning:
 - `transaction-bundle.xml` contains the corresponding Transaction Bundle resource from below
 - `<kds-fhir-base-url>` needs to be replaced with the base url of your KDS FHIR store
 
-*Notice 2: This works only if you are using a HAPI FHIR server as your DIC KDS FHIR store having set the environment variable `HAPI_FHIR_ALLOWED_BUNDLE_TYPES: COLLECTION,DOCUMENT,MESSAGE,TRANSACTION,TRANSACTIONRESPONSE,BATCH,BATCHRESPONSE,HISTORY,SEARCHSET`. If you are using a BLAZE FHIR server as your DIC KDS FHIR store, you have to upload and link both resources separately. Start by uploading the attachment resource, add the id of the attachment resource to DocumentReference.content.attachment.url and upload the DocumentReference resource.*
+*Notice 2: This works only if you are using a HAPI FHIR server as your DIC KDS FHIR store having set the environment variable `HAPI_FHIR_ALLOWED_BUNDLE_TYPES: COLLECTION,DOCUMENT,MESSAGE,TRANSACTION,TRANSACTIONRESPONSE,BATCH,BATCHRESPONSE,HISTORY,SEARCHSET`. If you are using a BLAZE FHIR server with Version < 0.18.2 as your DIC KDS FHIR store, you have to upload and link both resources separately. Start by uploading the attachment resource, add the id of the attachment resource to DocumentReference.content.attachment.url and upload the DocumentReference resource.*
 
-### Transaction Bundle: DocumentReference resource with linked Binary resource
+### ### Decentralyzed Analysis (VHF-MI-dezentral / POLAR_DABI): 
+
+This Transaction Bundle containing a DocumentReference resource with a linked Binary resource should be used in the Projectathon 7 projects with identifier **VHF-MI-dezentral** and **POLAR_DABI**.
+
+To encode the results in a csv file as base64 format, the following command could be used: `base64 /path/to/file`.
 
 ```xml
 <Bundle xmlns="http://hl7.org/fhir">
@@ -48,7 +50,8 @@ The individual parts of the command have the following meaning:
 			<DocumentReference xmlns="http://hl7.org/fhir">
 				<masterIdentifier>
 					<system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
-					<!-- Example: <value value="NT-proBNP"/> -->
+					<!-- Example: <value value="VHF-MI-dezentral"/> -->
+         			<!-- Example: <value value="POLAR_DABI"/> -->
 					<value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 				</masterIdentifier>
 				<status value="current"/>
@@ -74,7 +77,8 @@ The individual parts of the command have the following meaning:
 		</resource>
 		<request>
 			<method value="PUT"/>
-			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|NT-proBNP"/> -->
+			<<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|VHF-MI-dezentral"/> -->
+			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|POLAR_DABI"/> -->
 			<url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 		</request>
 	</entry>
@@ -96,7 +100,11 @@ The individual parts of the command have the following meaning:
 </Bundle>
 ```
   
-### Transaction Bundle: DocumentReference resource with linked Bundle resource
+### Centralized Analysis (VHF-MI-2-zentral):
+
+This Transaction Bundle containing a DocumentReference resource with a linked Bundle resource should be used in the Projectathon 7 project with identifier **VHF-MI-2-zentral**.
+
+_Caution: The following Transaction Bundle for DIC KDS FHIR store preparation can be omitted if you are using the [script](https://github.com/juliangruendner/pj7-data-extraction) provided for data extraction, pseudonymization and data-set upload in the project **VHF-MI-2-zentral**._
 
 ```xml
 <Bundle xmlns="http://hl7.org/fhir">
@@ -107,7 +115,7 @@ The individual parts of the command have the following meaning:
 			<DocumentReference xmlns="http://hl7.org/fhir">
 				<masterIdentifier>
 					<system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
-					<!-- Example: <value value="NT-proBNP"/> -->
+					<!-- Example: <value value="VHF-MI-2-zentral"/> -->
 					<value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 				</masterIdentifier>
 				<status value="current"/>
@@ -133,7 +141,7 @@ The individual parts of the command have the following meaning:
 		</resource>
 		<request>
 			<method value="PUT"/>
-			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|NT-proBNP"/> -->
+			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|VHF-MI-2-zentral"/> -->
 			<url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 		</request>
 	</entry>
@@ -228,6 +236,7 @@ The individual parts of the command have the following meaning:
          <type value="Organization"/>
          <identifier>
             <system value="http://highmed.org/sid/organization-identifier"/>
+            <!-- Example: <value value="uniklinikum-leipzig.de"/> -->
             <!-- Example: <value value="ukdd.de"/> -->
 			  <value value="<REPLACE-WITH-COS-IDENTIFIER>"/>
          </identifier>
@@ -242,7 +251,9 @@ The individual parts of the command have the following meaning:
       </type>
       <valueIdentifier>
             <system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
-            <!-- Example: <value value="NT-proBNP"/> -->
+            <!-- Example: <value value="VHF-MI-dezentral"/> -->
+         	  <!-- Example: <value value="VHF-MI-2-zentral"/> -->
+            <!-- Example: <value value="POLAR_DABI"/> -->
 			  <value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
       </valueIdentifier>
    </input>
