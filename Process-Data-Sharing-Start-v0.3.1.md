@@ -61,7 +61,7 @@ To encode the results in a csv file as base64 format, the following command coul
 				<masterIdentifier>
 					<system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
 					<!-- Example: <value value="VHF-MI-dezentral"/> -->
-         			<!-- Example: <value value="POLAR_DABI"/> -->
+					<!-- Example: <value value="POLAR_DABI"/> -->
 					<value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 				</masterIdentifier>
 				<status value="current"/>
@@ -257,7 +257,9 @@ The individual parts of the command have the following meaning:
             <code value="contract-location"/>
          </coding>
       </type>
-      <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/NT-proBNP"/> -->
+      <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/VHF-MI-dezentral"/> -->
+      <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/VHF-MI-2-zentral"/> -->
+      <!-- Example: <valueUrl value="http://forschen-fuer-gesundheit.de/contract/POLAR_DABI"/> -->
       <valueUrl value="<REPLACE-WITH-CONTRACT-LOCATION-URL>"/>
    </input>
    <input>
@@ -271,6 +273,7 @@ The individual parts of the command have the following meaning:
          <type value="Organization"/>
          <identifier>
             <system value="http://highmed.org/sid/organization-identifier"/>
+            <!-- Example: <value value="uniklinikum-leipzig.de"/> -->
             <!-- Example: <value value="ukdd.de"/> -->
             <value value="<REPLACE-WITH-COS-IDENTIFIER>"/>
          </identifier>
@@ -288,7 +291,6 @@ The individual parts of the command have the following meaning:
          <type value="Organization"/>
          <identifier>
             <system value="http://highmed.org/sid/organization-identifier"/>
-            <!-- Example: <value value="uniklinikum-leipzig.de"/> -->
             <!-- Example: <value value="ukhd.de"/> -->
             <value value="<REPLACE-WITH-DIC-IDENTIFIER>"/>
          </identifier>
