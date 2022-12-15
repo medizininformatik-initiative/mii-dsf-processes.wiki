@@ -104,7 +104,7 @@ To encode the results in a csv file as base64 format, the following command coul
 
 This Transaction Bundle containing a DocumentReference resource with a linked Bundle resource should be used in the Projectathon 7 project with identifier **VHF-MI-2-zentral**.
 
-_Caution: The following Transaction Bundle for DIC KDS FHIR store preparation can be omitted if you are using the [script](https://github.com/juliangruendner/pj7-data-extraction) provided for data extraction, pseudonymization and data-set upload in the project **VHF-MI-2-zentral**._
+_Caution: The following Transaction Bundle for DIC KDS FHIR store preparation can be omitted if you are using the [script](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction) provided for data extraction, pseudonymization and data-set upload in the project **VHF-MI-2-zentral** using the option `--storebundle`._
 
 ```xml
 <Bundle xmlns="http://hl7.org/fhir">
