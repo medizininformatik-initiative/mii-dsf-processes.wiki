@@ -78,8 +78,8 @@ To encode the results in a csv- or zip-file as base64 format, the following comm
 				<date value="<REPLACE-WITH-DATE-TIME>"/>
 				<content>
 					<attachment>
-					   <!-- Example: <contentType value="text/csv"/> -->
-					   <!-- Example: <contentType value="application/zip"/> -->
+						<!-- Example: <contentType value="text/csv"/> -->
+						<!-- Example: <contentType value="application/zip"/> -->
 						<contentType value="<REPLACE-WITH-CONTENT-TYPE>"/>
 						<url value="urn:uuid:2b7267f6-fd7c-481a-b5ec-52f55dfc49bi"/>
 					</attachment>
