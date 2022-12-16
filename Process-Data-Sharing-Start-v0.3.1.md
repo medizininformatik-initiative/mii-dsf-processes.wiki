@@ -49,7 +49,7 @@ The individual parts of the command have the following meaning:
 
 This Transaction Bundle containing a DocumentReference resource with a linked Binary resource should be used in the Projectathon 7 projects with identifier **VHF-MI-dezentral** and **POLAR_DABI**.
 
-To encode the results in a csv file as base64 format, the following command could be used: `base64 /path/to/file`.
+To encode the results in a csv- or zip-file as base64 format, the following command could be used: `base64 /path/to/file`.
 
 ```xml
 <Bundle xmlns="http://hl7.org/fhir">
@@ -79,6 +79,7 @@ To encode the results in a csv file as base64 format, the following command coul
 				<content>
 					<attachment>
 					   <!-- Example: <contentType value="text/csv"/> -->
+					   <!-- Example: <contentType value="application/zip"/> -->
 						<contentType value="<REPLACE-WITH-CONTENT-TYPE>"/>
 						<url value="urn:uuid:2b7267f6-fd7c-481a-b5ec-52f55dfc49bi"/>
 					</attachment>
@@ -97,6 +98,7 @@ To encode the results in a csv file as base64 format, the following command coul
 		<resource>
 			<Binary xmlns="http://hl7.org/fhir">
 				<!-- Example: <contentType value="text/csv"/> -->
+				<!-- Example: <contentType value="application/zip"/> -->
 				<contentType value="<REPLACE-WITH-CONTENT-TYPE>"/>
 				<!-- Example: <data value="base-64-data-omitted"/> -->
 				<data value="<REPLACE-WITH-BASE64-ENCODED-DATA-MATCHING-CONTENT-TYPE>"/>
