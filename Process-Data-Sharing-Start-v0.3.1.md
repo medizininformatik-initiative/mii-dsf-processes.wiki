@@ -173,6 +173,22 @@ _Caution: The following Transaction Bundle for DIC KDS FHIR store preparation ca
 </Bundle>
 ```
 
+
+## DIC: Release Data by Answering a Manual User Task
+
+All manual user tasks are created as QuestionnaireResponse resources on your DSF FHIR server. To answer a manual user task you need access to a web browser which can use your DSF client certificate. 
+
+If [e-mail notifications](https://github.com/highmed/highmed-dsf/wiki/DSF-0.9.0-Configuration-Parameters-BPE) have been activated as part of the DSF BPE deployment, an e-mail is sent with every new created manual user task containing it's interface URL location refering to a form the be filled out.
+
+If e-mail notifications are deactivated, a list of all manual user tasks that are waiting to be answered can be found using the URL `https://<dsf-fhir-base-url>/fhir/QuestionnaireResponse?status=in-progress&_sort=-_lastUpdated`. Selecting a single QuestionnaireResponse from the list by clicking on it's `fullURL` value will redirect you to the manual user task's interface consisting of a form the be filled out:
+
+![Projectathon Data-Sharing: Manual User Task In-Progress](figures/data-sharing-release-inprogress.png)
+
+After completing the form by following it's instructions, the user task can be answered by clicking the `submit` button. If the form has been submitted and the answers could be stored successfully it changes into read-only. If errors occur, they are displayed in the corresponding form section.
+
+![Projectathon Data-Sharing: Manual User Task Released](figures/data-sharing-released.png)
+
+
 ## HRP: Start Coordinate Process
 
 To start the data-sharing coordinate process, a Task resource like the following example has to be sent to the HRP DSF FHIR server. Please replace all placeholders in the form `<REPLACE-WITH-...`>.
