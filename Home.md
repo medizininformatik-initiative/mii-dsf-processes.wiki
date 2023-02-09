@@ -6,6 +6,7 @@
 - [Process Deployment](Process-Data-Sharing-Deployment-v0.3.1)
 - [Process Configuration](Process-Data-Sharing-Configuration-v0.3.1)
 - [Process Preparation & Start](Process-Data-Sharing-Start-v0.3.1)
+- [Projectathon 7 Step-by-Step Guide](Process-Data-Sharing-StepByStep-v0.3.1)
 
 
 ## Data Transfer: v0.3.1
