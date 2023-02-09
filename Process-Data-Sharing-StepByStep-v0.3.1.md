@@ -1,10 +1,12 @@
 ## Centralized Analysis (Project VHF-MI-2-zentral):
+
+**Steps:**
 1. Execute the provided [Data Selection, Extraction, Pseudonymisation and Bundleing Script](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction) with the the option `--storebundle`. Make sure to use `VHF-MI-2-zentral` as project identifier in the the `.env` configuration file for the parameter `MII_DATA_EXTRACTION_PROJ_IDENT`.
 2. Execute the steps to [Release Data by Answering a Manual User Task](https://github.com/medizininformatik-initiative/mii-dsf-processes/wiki/Process-Data-Sharing-Start-v0.3.1#dic-release-data-by-answering-a-manual-user-task) on your DSF FHIR server via Web-Browser.
 
 ## Decentralyzed Analysis (Projects VHF-MI-dezentral / POLAR_DABI): 
 
-**Prerequisite:**
+**Prerequisites:**
 * Successfully executed R scripts of a project leading to a results-folder that should be transmitted.
 
 **Steps:**
