@@ -4,7 +4,7 @@
 * The FDPG initiated the DSF process for data-sharing.
 
 **Steps:**
-1. Execute the provided [Data Selection, Extraction, Pseudonymisation and Bundleing Script](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction) using the following [Configuration Parameters](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction#configuration-options) in the `.env` file:
+1. Execute the provided [Data Selection, Extraction, Pseudonymisation and Bundleing Script](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction) using the following [Configuration Options](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction#configuration-options) in the `.env` file:
     * Use the the option `--storebundle` for the parameter `MII_DATA_EXTRACTION_STORE_BUNDLE`.
     * Use `VHF-MI-2-zentral` as project identifier for the parameter `MII_DATA_EXTRACTION_PROJ_IDENT`.
     * Use your DSF Organization identifier for the parameter `MII_DATA_EXTRACTION_ORG_IDENT`.
