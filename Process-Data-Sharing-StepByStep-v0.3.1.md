@@ -1,7 +1,7 @@
 ## Centralized Analysis (Project VHF-MI-2-zentral):
 
 **Prerequisites:**
-* The FDPG initiated the DSF process for data-sharing
+* The FDPG initiated the DSF process for data-sharing.
 
 **Steps:**
 1. Execute the provided [Data Selection, Extraction, Pseudonymisation and Bundleing Script](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction) using the following [configuration parameters](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction#configuration-options) in the `.env` file:
