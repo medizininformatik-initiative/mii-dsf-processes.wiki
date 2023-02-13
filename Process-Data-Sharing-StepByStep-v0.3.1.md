@@ -5,9 +5,9 @@
 
 **Steps:**
 1. Execute the provided [Data Selection, Extraction, Pseudonymisation and Bundleing Script](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction) using the following [configuration parameters](https://github.com/medizininformatik-initiative/Projectathon7-VHF-DataExtraction#configuration-options) in the `.env` file:
-    1. Use the the option `--storebundle` for the parameter `MII_DATA_EXTRACTION_STORE_BUNDLE`.
-    2. Use `VHF-MI-2-zentral` as project identifier for the parameter `MII_DATA_EXTRACTION_PROJ_IDENT`.
-    3. Use your DSF Organization identifier for the parameter `MII_DATA_EXTRACTION_ORG_IDENT`.
+    * Use the the option `--storebundle` for the parameter `MII_DATA_EXTRACTION_STORE_BUNDLE`.
+    * Use `VHF-MI-2-zentral` as project identifier for the parameter `MII_DATA_EXTRACTION_PROJ_IDENT`.
+    * Use your DSF Organization identifier for the parameter `MII_DATA_EXTRACTION_ORG_IDENT`.
 2. Execute the steps to [Release Data by Answering a Manual User Task](https://github.com/medizininformatik-initiative/mii-dsf-processes/wiki/Process-Data-Sharing-Start-v0.3.1#dic-release-data-by-answering-a-manual-user-task) on your DSF FHIR server via Web-Browser.
 
 ## Decentralyzed Analysis (Project VHF-MI-dezentral): 
