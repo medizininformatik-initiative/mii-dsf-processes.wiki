@@ -1,4 +1,4 @@
-The data-sharing process can be used in projectathons by a HRP to coordinate the project results aggregation from Data Integration Centers (DIC) using a Coordinating Site (COS, also called Data Management Site). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the [Data Sharing Framework (DSF)](https://github.com/highmed/highmed-dsf/wiki#releases-deployment) for deployment and execution of the process.
+The data-sharing process can be used in projectathons by a Health Research Platform (HRP) to coordinate the project results aggregation from Data Integration Centers (DIC) using a Coordinating Site (COS, also called Data Management Site). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the [Data Sharing Framework (DSF)](https://github.com/highmed/highmed-dsf/wiki#releases-deployment) for deployment and execution of the process.
 
 ![Projectathon Data-Transfer: Process Figure](figures/data-sharing-v0.3.1.svg)
 
