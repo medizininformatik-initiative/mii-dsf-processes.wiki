@@ -153,7 +153,7 @@ The individual parts of the command have the following meaning:
 </Task>
 ```
 
-### Task: KDS Report Autostart Stop Process
+### Task: KDS Report Stop Autostart Process
 
 ```xml
 <Task xmlns="http://hl7.org/fhir">
