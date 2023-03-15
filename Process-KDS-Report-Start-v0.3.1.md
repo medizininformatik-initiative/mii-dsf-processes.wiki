@@ -55,7 +55,7 @@ The individual parts of the command have the following meaning:
 * `<dsf-fhir-base-url>` needs to be replaced with the base url of your DSF FHIR server
 
 
-### Task: KDS Report Autostart Send Process
+### Task: KDS Report Start Send Process
 
 ```xml
 <Task xmlns="http://hl7.org/fhir">
@@ -98,7 +98,7 @@ The individual parts of the command have the following meaning:
 ```
 
 
-### Task: KDS Report Autostart Start Process
+### Task: KDS Report Start Autostart Process
 
 ```xml
 <Task xmlns="http://hl7.org/fhir">
@@ -153,7 +153,7 @@ The individual parts of the command have the following meaning:
 </Task>
 ```
 
-### Task: KDS Report Autostart Stop Process
+### Task: KDS Report Stop Autostart Process
 
 ```xml
 <Task xmlns="http://hl7.org/fhir">
