@@ -22,7 +22,7 @@ It is important to differentiate between the *DSF FHIR server* and the *KDS FHIR
 
 Before answering the manual user tasks *release-data-set* requiring input in the DSF user interface as part of the data-sharing execute process, the DIC KDS FHIR store needs to be prepared with the data that should be transmitted to the COS. 
 
-To prepare your DIC KDS FHIR store manually, upload a Transaction Bundle like the following examples containing a DocumentReference resource and a linked Binary or Bundle as attachment resource. Please replace all placeholders in the form `<REPLACE-WITH-...`>.
+To prepare your DIC KDS FHIR store manually, upload a Transaction Bundle like the following examples containing a DocumentReference resource and a linked Binary or Bundle as attachment resource. Please replace all placeholders in the form `<REPLACE-WITH-...`>. For the placeholders concerning a UUID, please make sure to use the same placeholder inside one Transaction Bundle of one project, but different UUIDs in Transaction Bundles of different projects.
 
 To send the Transaction Bundle to a KDS FHIR store with basic authentication, the following cURL command could be used:
 
@@ -55,9 +55,10 @@ To encode the results in a csv- or zip-file as base64 format, the following comm
 <Bundle xmlns="http://hl7.org/fhir">
 	<type value="transaction"/>
 	<entry>
-		<fullUrl value="urn:uuid:76e62d33-4d93-4684-9a2c-58939d2a7ade"/>
+		<fullUrl value="DocumentReference/<REPLACE-WITH-DOCUMENT-REFERENCE-UUID>"/>
 		<resource>
 			<DocumentReference xmlns="http://hl7.org/fhir">
+				<id value="<REPLACE-WITH-DOCUMENT-REFERENCE-UUID>" />
 				<masterIdentifier>
 					<system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
 					<!-- Example: <value value="VHF-MI-dezentral"/> -->
@@ -81,22 +82,21 @@ To encode the results in a csv- or zip-file as base64 format, the following comm
 						<!-- Example: <contentType value="text/csv"/> -->
 						<!-- Example: <contentType value="application/zip"/> -->
 						<contentType value="<REPLACE-WITH-CONTENT-TYPE>"/>
-						<url value="urn:uuid:2b7267f6-fd7c-481a-b5ec-52f55dfc49bi"/>
+						<url value="Binary/<REPLACE-WITH-BINARY-UUID>"/>
 					</attachment>
 				</content>
 			</DocumentReference>
 		</resource>
 		<request>
 			<method value="PUT"/>
-			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|VHF-MI-dezentral"/> -->
-			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|POLAR_DABI"/> -->
-			<url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
+			<url value="DocumentReference/<REPLACE-WITH-DOCUMENT-REFERENCE-UUID>"/>
 		</request>
 	</entry>
 	<entry>
-		<fullUrl value="urn:uuid:2b7267f6-fd7c-481a-b5ec-52f55dfc49bi"/>
+		<fullUrl value="Binary/<REPLACE-WITH-BINARY-UUID>"/>
 		<resource>
 			<Binary xmlns="http://hl7.org/fhir">
+				<id value="<REPLACE-WITH-BINARY-UUID>" />
 				<!-- Example: <contentType value="text/csv"/> -->
 				<!-- Example: <contentType value="application/zip"/> -->
 				<contentType value="<REPLACE-WITH-CONTENT-TYPE>"/>
@@ -105,8 +105,8 @@ To encode the results in a csv- or zip-file as base64 format, the following comm
 			</Binary>
 		</resource>
 		<request>
-			<method value="POST"/>
-			<url value="Binary"/>
+			<method value="PUT"/>
+			<url value="Binary/<REPLACE-WITH-BINARY-UUID>"/>
 		</request>
 	</entry>
 </Bundle>
@@ -122,9 +122,10 @@ _Caution: The following Transaction Bundle for DIC KDS FHIR store preparation ca
 <Bundle xmlns="http://hl7.org/fhir">
 	<type value="transaction"/>
 	<entry>
-		<fullUrl value="urn:uuid:76e62d33-4d93-4684-9a2c-58939d2a7ade"/>
+		<fullUrl value="DocumentReference/<REPLACE-WITH-DOCUMENT-REFERENCE-UUID>"/>
 		<resource>
 			<DocumentReference xmlns="http://hl7.org/fhir">
+				<id value="<REPLACE-WITH-DOCUMENT-REFERENCE-UUID>" />
 				<masterIdentifier>
 					<system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
 					<!-- Example: <value value="VHF-MI-2-zentral"/> -->
@@ -146,28 +147,28 @@ _Caution: The following Transaction Bundle for DIC KDS FHIR store preparation ca
 					<attachment>
 						<!-- Example: <contentType value="application/fhir+xml"/> -->
 						<contentType value="<REPLACE-WITH-CONTENT-TYPE>"/>
-						<url value="urn:uuid:2b7267f6-fd7c-481a-b5ec-52f55dfc49bi"/>
+						<url value="Bundle/<REPLACE-WITH-BUNDLE-UUID>"/>
 					</attachment>
 				</content>
 			</DocumentReference>
 		</resource>
 		<request>
 			<method value="PUT"/>
-			<!-- Example: <url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|VHF-MI-2-zentral"/> -->
-			<url value="DocumentReference?identifier=http://medizininformatik-initiative.de/sid/project-identifier|<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
+			<url value="DocumentReference/<REPLACE-WITH-DOCUMENT-REFERENCE-UUID>"/>
 		</request>
 	</entry>
 	<entry>
-		<fullUrl value="urn:uuid:2b7267f6-fd7c-481a-b5ec-52f55dfc49bi"/>
+		<fullUrl value="Bundle/<REPLACE-WITH-BUNDLE-UUID>"/>
 		<resource>
 			<Bundle xmlns="http://hl7.org/fhir">
+				<id value="<REPLACE-WITH-BUNDLE-UUID>" />
 				<!-- Example: <type value="transaction"/><entry> ... </entry>/> -->
 				<REPLACE-WITH-BUNDLE-RESOURCE-CONTENT>
 			</Bundle>
 		</resource>
 		<request>
-			<method value="POST"/>
-			<url value="Bundle"/>
+			<method value="PUT"/>
+			<url value="<REPLACE-WITH-BUNDLE-UUID>"/>
 		</request>
 	</entry>
 </Bundle>
