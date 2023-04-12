@@ -11,11 +11,13 @@
     * Make sure that `MII_DATA_EXTRACTION_FHIR_BASE_URL` corresponds to the data-sharing process configuration option [`DE_MEDIZININFORMATIK_INITIATIVE_KDS_FHIR_SERVER_BASE_URL`](https://github.com/medizininformatik-initiative/mii-dsf-processes/wiki/Process-Data-Sharing-Configuration-v0.3.1#de_medizininformatik_initiative_kds_fhir_server_base_url).
 2. Execute the steps to [Release Data by Answering a Manual User Task](https://github.com/medizininformatik-initiative/mii-dsf-processes/wiki/Process-Data-Sharing-Start-v0.3.1#dic-release-data-by-answering-a-manual-user-task) on your DSF FHIR server via web browser.
 
-## Decentralyzed Analysis (Project VHF-MI-dezentral): 
+## Decentralyzed Analysis (Projects VHF-MI-dezentral, WE-STORM): 
 
 **Prerequisites:**
 * The FDPG initiated the DSF process for data-sharing.
-* Successfully executed [R scripts (retrieval and analysis)](https://github.com/medizininformatik-initiative/Projectathon7-VHF#vhf-mi-dezentral) of the `VHF-MI-dezentral` project, leading to a results-folder (`outputGlobal`) that should be transmitted.
+* Successfully executed R-Scripts
+  * [VHF-MI-dezentral: R-scripts (retrieval and analysis)](https://github.com/medizininformatik-initiative/Projectathon7-VHF#vhf-mi-dezentral) of the `VHF-MI-dezentral` project, leading to a results-folder (`outputGlobal`) that should be transmitted.
+  * [WE-STORM: R scripts](https://github.com/medizininformatik-initiative/Projectathon6-miracum1) of the `WE-STORM` project, leading to a results-folder (`results`) that should be transmitted.
 
 **Steps:**
 1. Create a ZIP file of the results-folder, e.g. using the command `zip -r /path/to/results-folder.zip /path/to/results-folder`.
