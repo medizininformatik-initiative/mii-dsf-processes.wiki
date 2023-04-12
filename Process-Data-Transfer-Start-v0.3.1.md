@@ -35,9 +35,9 @@ The individual parts of the command have the following meaning:
 
 *Notice 2: This works only if you are using a HAPI FHIR server as your DIC KDS FHIR store having set the environment variable `HAPI_FHIR_ALLOWED_BUNDLE_TYPES: COLLECTION,DOCUMENT,MESSAGE,TRANSACTION,TRANSACTIONRESPONSE,BATCH,BATCHRESPONSE,HISTORY,SEARCHSET`. If you are using a BLAZE FHIR server with Version < 0.18.2 as your DIC KDS FHIR store, you have to upload and link both resources separately. Start by uploading the attachment resource, add the returned id of the attachment resource to DocumentReference.content.attachment.url and upload the DocumentReference resource.*
 
-### Decentralyzed Analysis (VHF-MI-dezentral / POLAR_DABI): 
+### Decentralyzed Analysis (VHF-MI-dezentral / WE-STORM): 
 
-This Transaction Bundle containing a DocumentReference resource with a linked Binary resource should be used in the Projectathon 7 projects with identifier **VHF-MI-dezentral** and **POLAR_DABI**.
+This Transaction Bundle containing a DocumentReference resource with a linked Binary resource should be used in the Projectathon 7 projects with identifier **VHF-MI-dezentral** and **WE-STORM**.
 
 To encode the results in a csv- or zip-file as base64 format, the following command could be used: `base64 /path/to/file`.
 
@@ -52,7 +52,7 @@ To encode the results in a csv- or zip-file as base64 format, the following comm
 				<masterIdentifier>
 					<system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
 					<!-- Example: <value value="VHF-MI-dezentral"/> -->
-					<!-- Example: <value value="POLAR_DABI"/> -->
+					<!-- Example: <value value="WE-STORM"/> -->
 					<value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
 				</masterIdentifier>
 				<status value="current"/>
@@ -256,7 +256,7 @@ The individual parts of the command have the following meaning:
             <system value="http://medizininformatik-initiative.de/sid/project-identifier"/>
             <!-- Example: <value value="VHF-MI-dezentral"/> -->
             <!-- Example: <value value="VHF-MI-2-zentral"/> -->
-            <!-- Example: <value value="POLAR_DABI"/> -->
+            <!-- Example: <value value="WE-STORM"/> -->
             <value value="<REPLACE-WITH-PROJECT-IDENTIFIER>"/>
       </valueIdentifier>
    </input>
