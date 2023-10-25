@@ -1,5 +1,5 @@
 The data-transfer process can be used in projectathons to send data from a Data Integration Center (DIC)
-to a Coordinating Site (COS, also called Data Management Site). The infrastructure and communincation messages on which the process is based can be seen in the following figure. The organizations use the [Data Sharing Framework (DSF)](https://github.com/highmed/highmed-dsf/wiki#releases-deployment) for deployment and execution of the process.
+to a Coordinating Site (COS, also called Data Management Site). The infrastructure and communication messages on which the process is based can be seen in the following figure. The organizations use the [Data Sharing Framework (DSF)](https://github.com/highmed/highmed-dsf/wiki#releases-deployment) for deployment and execution of the process.
 
 ![Projectathon Data-Transfer: Process Figure](figures/data-transfer-v0.3.1.svg)
 
